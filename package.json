@@ -1,0 +1,26 @@
+{
+  "name": "claude-for",
+  "version": "1.0.0",
+  "description": "History Shorts automation",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "produce": "python3 pipeline/run.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NobleStar02/claude-for.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/NobleStar02/claude-for/issues"
+  },
+  "homepage": "https://github.com/NobleStar02/claude-for#readme",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "private": true
+}

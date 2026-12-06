@@ -1,0 +1,46 @@
+{
+  "id": "0001-uhud",
+  "series": "battle",
+  "template": "battle_3d",
+  "title": "50 Archers. One Order. The Battle of Uhud",
+  "description": "In 625 CE, at Mount Uhud, a single broken order turned victory into chaos. #history #uhud #islamichistory #battle",
+  "tags": ["history", "battle of uhud", "islamic history", "khalid ibn al-walid", "military history"],
+  "badge": "BATTLE OF UHUD · 625 CE",
+  "world": {
+    "landmarks": [
+      {"id": "uhud", "type": "mountain", "pos": [0, -46], "size": [90, 16], "height": 14, "label": "Mount Uhud"},
+      {"id": "hill", "type": "hill", "pos": [-20, -6], "size": [16, 12], "height": 6, "label": "Archers' Hill"}
+    ],
+    "units": [
+      {"id": "muslims", "label": "Muslims · 700", "color": "#2f9e5b", "pos": [0, -18], "cols": 14, "rows": 5},
+      {"id": "archers", "label": "Archers · 50", "color": "#7fd99a", "pos": [-20, -6], "cols": 5, "rows": 2, "y": 6},
+      {"id": "meccans", "label": "Quraysh · 3,000", "color": "#c0392b", "pos": [2, 16], "cols": 22, "rows": 8},
+      {"id": "cavalry", "label": "Khalid's Cavalry", "color": "#7b1e1e", "pos": [-34, 20], "cols": 5, "rows": 4, "shape": "cavalry"}
+    ]
+  },
+  "scenes": [
+    {"text": "Fifty archers. One order. Whatever happens, do not leave this hill.",
+     "camera": {"target": [-20, -6], "dist": 22, "pitch": 28, "yaw": 210}},
+    {"text": "Uhud, 625. Seven hundred Muslims face three thousand Meccan soldiers outside Medina.",
+     "camera": {"target": [-4, -4], "dist": 85, "pitch": 48, "yaw": 195}},
+    {"text": "The archers guard the army's back, so no cavalry can sweep around it.",
+     "camera": {"target": [-22, 4], "dist": 50, "pitch": 40, "yaw": 235}},
+    {"text": "The battle begins, and the Meccan lines break. Victory seems certain.",
+     "camera": {"target": [0, 0], "dist": 70, "pitch": 42, "yaw": 180},
+     "moves": [{"unit": "muslims", "path": [[0, -18], [1, 2]]}, {"unit": "meccans", "path": [[2, 16], [4, 34]]}]},
+    {"text": "Seeing the enemy flee, most of the archers run down to collect the spoils.",
+     "camera": {"target": [-14, -2], "dist": 42, "pitch": 38, "yaw": 215},
+     "moves": [{"unit": "archers", "path": [[-20, -6], [-10, 0], [-2, 10]], "keep": 0.2}]},
+    {"text": "Khalid ibn al-Walid sees the empty hill. His cavalry sweeps around it.",
+     "camera": {"target": [-26, 0], "dist": 62, "pitch": 55, "yaw": 200},
+     "moves": [{"unit": "cavalry", "path": [[-34, 20], [-40, 0], [-32, -20], [-14, -28]]}]},
+    {"text": "And strikes the Muslims from behind, as the Meccans turn back to fight.",
+     "camera": {"target": [-4, -6], "dist": 55, "pitch": 45, "yaw": 165},
+     "moves": [{"unit": "cavalry", "path": [[-14, -28], [-2, -6]]}, {"unit": "meccans", "path": [[4, 34], [3, 10]]}]},
+    {"text": "Victory turns into chaos. Hamza, the Prophet's uncle, falls. The army retreats up the mountain.",
+     "camera": {"target": [0, -24], "dist": 60, "pitch": 30, "yaw": 185},
+     "moves": [{"unit": "muslims", "path": [[1, 2], [0, -34]]}]},
+    {"text": "A battle that was already won, lost in a single moment. And it all began with fifty archers.",
+     "camera": {"target": [-20, -6], "dist": 24, "pitch": 28, "yaw": 210}}
+  ]
+}

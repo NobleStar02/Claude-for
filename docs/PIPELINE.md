@@ -97,6 +97,9 @@ her turda `using-superpowers`.
 
 ## Yapım sırası
 
+Durum: 1–2 tamam (`pipeline/`, `render/`, `.github/workflows/daily.yml`). Elle çalıştırma: `python3 pipeline/run.py`.
+
+
 1. `channel.yaml` + senaryo şeması + 1 örnek senaryo (elle)
 2. TTS → 1 Three.js şablonu → render → compose ⇒ **ilk video yerelde**
 3. QC + upload (önce `private` olarak)

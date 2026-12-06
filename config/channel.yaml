@@ -1,0 +1,11 @@
+channel: "@tipsshorts-kb"
+language: en
+niche: "History Shorts - battles, empires, legends"
+voice: en-GB-RyanNeural
+voice_rate: "+8%"
+fps: 30
+width: 1080
+height: 1920
+font: "Inter ExtraBold"
+max_seconds: 59
+series_rotation: [empire, battle, legend, strangest, empire, battle, legend]

@@ -1,0 +1,42 @@
+name: Daily Short
+on:
+  schedule:
+    - cron: "17 15 * * *"   # her gün 18:17 (TR)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: daily-short
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System packages
+        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-inter
+      - name: Dependencies
+        run: |
+          pip install -q -r requirements.txt
+          npm ci
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Produce next Short
+        run: python pipeline/run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*.meta.json
+          retention-days: 14
+      - name: Mark script as done
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add queue
+          git commit -m "chore: produced $(ls out/*.mp4 | xargs -n1 basename)" || exit 0
+          git push

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+window.init = async (data, timeline, w, h) => {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(w, h);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, w / h, 0.5, 2000);
+  const tpl = await import(`/render/templates/${data.template}.js`);
+  const update = tpl.build(THREE, scene, camera, data, timeline);
+  window.renderFrame = (t) => { update(t); renderer.render(scene, camera); };
+  window.grab = (t) => { window.renderFrame(t); return renderer.domElement.toDataURL('image/jpeg', 0.92); };
+  return true;
+};
+window.ready = true;
+</script></body></html>

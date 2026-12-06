@@ -9,3 +9,11 @@ height: 1920
 font: "Inter ExtraBold"
 max_seconds: 59
 series_rotation: [empire, battle, legend, strangest, empire, battle, legend]
+research_queries:
+  - "battle history #shorts"
+  - "islamic history #shorts"
+  - "ottoman history #shorts"
+  - "medieval battle explained #shorts"
+  - "ancient war history #shorts"
+  - "history map animation #shorts"
+  - "military mistakes history #shorts"

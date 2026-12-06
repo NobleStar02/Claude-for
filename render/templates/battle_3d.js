@@ -127,11 +127,25 @@ export function build(THREE, scene, camera, data, timeline) {
   const dummy = new THREE.Object3D();
   const camOf = (c) => ({ tx: c.target[0], tz: c.target[1], dist: c.dist, pitch: c.pitch, yaw: c.yaw });
 
-  return function update(t) {
+  // World time: a "flash" scene replays another scene (cold open); the scene after it rewinds fast.
+  const S = timeline.scenes;
+  function worldTime(t, i) {
+    const d = data.scenes[i], sc = S[i];
+    if (d.flash != null) { const r = S[d.flash]; return r.start + clamp01((t - sc.start) / (sc.end - sc.start)) * (r.end - r.start); }
+    const prev = i > 0 ? data.scenes[i - 1] : null;
+    if (prev && prev.flash != null && t - sc.start < 1.0) {
+      const from = S[prev.flash].end; return lerp(from, t, ease((t - sc.start) / 1.0));
+    }
+    return t;
+  }
+
+  return function update(tReal) {
+    let si = S.findIndex((s) => tReal < s.end); if (si < 0) si = S.length - 1;
+    const t = worldTime(tReal, si);
     // camera: ease from previous scene's shot during first 1.4s, slow drift within scene
-    let i = timeline.scenes.findIndex((s) => t < s.end); if (i < 0) i = timeline.scenes.length - 1;
+    const i = si;
     const sc = timeline.scenes[i], cur = camOf(data.scenes[i].camera), prev = camOf(data.scenes[Math.max(0, i - 1)].camera);
-    const k = i === 0 ? 1 : ease((t - sc.start) / 1.4), drift = (t - sc.start) * 1.2;
+    const k = i === 0 ? 1 : ease((tReal - sc.start) / 1.4), drift = (tReal - sc.start) * 1.2;
     const tx = lerp(prev.tx, cur.tx, k), tz = lerp(prev.tz, cur.tz, k);
     const dist = lerp(prev.dist, cur.dist, k) * (1 - 0.004 * drift), pitch = lerp(prev.pitch, cur.pitch, k) * Math.PI / 180;
     const yaw = (lerp(prev.yaw, cur.yaw, k) + 180 + drift) * Math.PI / 180;
@@ -145,7 +159,7 @@ export function build(THREE, scene, camera, data, timeline) {
       U.offs.forEach((o, j) => {
         const base = j < st.keepN ? st.kept : st.pos;
         const x = base[0] + o[0], z = base[1] + o[1];
-        const bob = st.moving && j >= st.keepN ? Math.abs(Math.sin(t * 9 + o[2] * 6)) * 0.25 : 0;
+        const bob = st.moving && j >= st.keepN ? Math.abs(Math.sin(tReal * 9 + o[2] * 6)) * 0.25 : 0;
         dummy.position.set(x, height(x, z) + bob, z); dummy.updateMatrix(); U.mesh.setMatrixAt(j, dummy.matrix);
       });
       U.mesh.instanceMatrix.needsUpdate = true;

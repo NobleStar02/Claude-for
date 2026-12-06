@@ -11,6 +11,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,{font},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
+Style: Cap,{font},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,-1,0,0,0,100,100,4,0,3,24,0,5,60,60,0,1
 Style: Badge,{font},46,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,-1,0,0,0,100,100,2,0,3,18,0,8,60,60,150,1
 
 [Events]
@@ -39,7 +40,9 @@ def main(script_path, timeline_path, out):
     lines = [HDR.format(w=cfg["width"], h=cfg["height"], font=cfg["font"])]
     if script.get("badge"):
         lines.append(f"Dialogue: 0,{ts(0)},{ts(tl['duration'])},Badge,,0,0,0,,{script['badge']}")
-    for sc in tl["scenes"]:
+    for sd, sc in zip(script["scenes"], tl["scenes"]):
+        if sd.get("caption"):
+            lines.append(f"Dialogue: 2,{ts(sc['start'])},{ts(sc['start'] + 1.8)},Cap,,0,0,0,,{{\\fad(150,250)}}{sd['caption'].upper()}")
         for ch in chunks(sc["words"]):
             for i, w in enumerate(ch):
                 end = ch[i + 1]["s"] if i + 1 < len(ch) else w["e"] + 0.15

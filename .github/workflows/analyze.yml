@@ -1,0 +1,50 @@
+name: Analyze video
+on:
+  push:
+    branches: [main]
+    paths: ["inbox/**"]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "YouTube/Shorts linki (bot engeline takılabilir; o zaman dosyayı inbox/'a yükle)"
+        required: false
+permissions:
+  contents: write
+concurrency: analyze-video
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VIDEO_URL: ${{ inputs.url }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          pip install -q "rea-video[ocr] @ git+https://github.com/JuneYaooo/rea-video" yt-dlp
+      - name: Download from URL
+        if: env.VIDEO_URL != ''
+        run: yt-dlp -f "mp4/best" -o "inbox/%(id)s.%(ext)s" "$VIDEO_URL" || echo "::warning::Download blocked by YouTube; upload the file to inbox/ instead"
+      - name: Analyze
+        run: |
+          shopt -s nullglob nocaseglob
+          VLM=""; [ -n "$GEMINI_API_KEY" ] && VLM="--vlm"
+          for f in inbox/*.mp4 inbox/*.mov inbox/*.webm inbox/*.mkv; do
+            n=$(basename "${f%.*}" | tr -c 'A-Za-z0-9_-\n' '_'); o="research/$n"
+            rea-video --lang en decompose "$f" -o "$o" $VLM
+            rea-video --lang en summary "$o/breakdown.json" > "$o/summary.txt"
+            rm -rf "$o/frames" "$o/stems" "$o/shots"
+            git rm -q --cached --ignore-unmatch "$f"; rm -f "$f"
+            echo "### $n" >> "$GITHUB_STEP_SUMMARY"; head -3 "$o/summary.txt" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Commit report
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add -A research inbox
+          git commit -m "research: rea-video analysis" || exit 0
+          git pull -q --rebase && git push

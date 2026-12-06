@@ -10,6 +10,7 @@ on:
         required: false
 permissions:
   contents: write
+  issues: write
 concurrency: analyze-video
 jobs:
   analyze:
@@ -48,3 +49,12 @@ jobs:
           git add -A research inbox
           git commit -m "research: rea-video analysis" || exit 0
           git pull -q --rebase && git push
+      - name: Notify (issue)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STATUS: ${{ job.status }}
+        run: |
+          if [ "$STATUS" = "success" ]; then T="🔍 Video analizi bitti"; else T="❌ Video analizi başarısız"; fi
+          gh issue create --title "$T ($(date +%F))" --body "Çalışma: $RUN_URL — raporlar research/ klasöründe."

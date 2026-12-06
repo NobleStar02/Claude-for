@@ -5,6 +5,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  issues: write
 concurrency: daily-short
 jobs:
   produce:
@@ -40,3 +41,17 @@ jobs:
           git add queue
           git commit -m "chore: produced $(ls out/*.mp4 | xargs -n1 basename)" || exit 0
           git push
+      - name: Notify (issue)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STATUS: ${{ job.status }}
+        run: |
+          if [ "$STATUS" = "success" ]; then T="✅ Yeni Short hazır"; else T="❌ Short üretimi başarısız"; fi
+          B=$(cat out/*.meta.json 2>/dev/null | head -c 1500)
+          gh issue create --title "$T ($(date +%F))" --body "Video ve dosyalar: $RUN_URL (Artifacts bölümü)
+
+          \`\`\`
+          $B
+          \`\`\`"

@@ -3,6 +3,8 @@
 YouTube Shorts tam otomasyon hattı (Three.js render + edge-tts + ffmpeg + YouTube API,
 GitHub Actions ile). Tasarım: `docs/PIPELINE.md`.
 
+Oturum başında `docs/HANDOFF.md` oku (son durum + açık işler).
+
 ## Kurallar
 - Kullanıcıyla Türkçe konuş. Kısa yaz; uzun özet yok.
 - Günlük hatta Claude Code/LLM çağrısı ekleme. LLM yalnızca `generate_scripts.py` içinde, Haiku + Batch.

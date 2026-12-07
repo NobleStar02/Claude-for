@@ -1,3 +1,7 @@
 node_modules/
 out/
 __pycache__/
+experiments/*/assets/*.mp4
+experiments/*/assets/*.wav
+experiments/*/node_modules/
+experiments/*/.hyperframes/

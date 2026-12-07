@@ -1,0 +1,4282 @@
+{
+ "id": "seerah-01",
+ "template": "seerah_3d",
+ "setfile": "seerah",
+ "format": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 24
+ },
+ "voice": {
+  "name": "en-GB-RyanNeural",
+  "rate": "-12%"
+ },
+ "say": {
+  "Jibril": "Jibreel",
+  "Khadijah": "Khadeejah",
+  "Halimah": "Haleemah",
+  "Aminah": "Aaminah",
+  "al-Amin": "al-Ameen",
+  "as-Siddiq": "as-Siddeeq",
+  "an-Nur": "an-Noor",
+  "Madinat": "Madeenat",
+  "Thawr": "Thowr",
+  "Hudaybiyyah": "Hudaybiya",
+  "Hamzah": "Hamza",
+  "Sumayyah": "Sumaya",
+  "Harithah": "Haritha",
+  "Jafar": "Jaafar",
+  "adhan": "adhaan",
+  "Miraj": "Mi'raaj",
+  "Aqabah": "Aqaba"
+ },
+ "title": "The Life of Prophet Muhammad ﷺ | Full Story in 3D (Seerah)",
+ "description": "The life of Prophet Muhammad, peace be upon him — from the Year of the Elephant to the Farewell Pilgrimage — told with 3D scenes and maps. In keeping with Islamic tradition, the Prophet ﷺ, his family and his companions are never depicted.",
+ "tags": [
+  "seerah",
+  "prophet muhammad",
+  "islamic history",
+  "life of the prophet",
+  "hijrah",
+  "battle of badr",
+  "battle of uhud",
+  "mecca",
+  "medina",
+  "islam"
+ ],
+ "scenes": [
+  {
+   "text": "Fourteen centuries ago, in a dry valley in the heart of Arabia, a child was born who would change the course of history.",
+   "set": "mecca",
+   "cam": {
+    "shot": "aerial",
+    "orbit": 1.2,
+    "zoom": -0.12
+   },
+   "time": "night"
+  },
+  {
+   "text": "He was an orphan. He never learned to read or write. He had no army, and no throne.",
+   "set": "mecca",
+   "cam": {
+    "shot": "kaaba_low",
+    "orbit": 1.5
+   },
+   "time": "night"
+  },
+  {
+   "text": "Yet today, about a quarter of humanity — some two billion people — loves him, follows his example, and sends blessings upon him every day.",
+   "set": "mecca_free",
+   "cam": {
+    "shot": "kaaba",
+    "dist": 70,
+    "pitch": 24,
+    "orbit": 2
+   },
+   "time": "dawn",
+   "actors": [
+    {
+     "n": 180,
+     "form": "circle",
+     "r": 9,
+     "pos": [
+      0,
+      0
+     ],
+     "orbit": 10,
+     "pose": "walk",
+     "robe": [
+      "#f7f4ee",
+      "#efebe2"
+     ],
+     "wrap": false,
+     "gap": 1.0
+    }
+   ]
+  },
+  {
+   "text": "This is the story of Prophet Muhammad, peace be upon him — the final Messenger of Allah.",
+   "set": "map",
+   "cam": {
+    "shot": "wide",
+    "zoom": -0.15
+   },
+   "title": true,
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Medina",
+     "ll": [
+      39.61,
+      24.47
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 6,
+     "size": 60,
+     "color": "#ffe7a8",
+     "from": 0.1
+    }
+   ]
+  },
+  {
+   "text": "In the sixth century, Arabia lay between two great empires: the Byzantines to the north-west, and the Persians to the north-east.",
+   "set": "map",
+   "cam": {
+    "shot": "wide",
+    "zoom": -0.05
+   },
+   "chapter": "Arabia Before Islam",
+   "year": "6th century"
+  },
+  {
+   "text": "Most of the peninsula was harsh desert. But in its western mountains lay a small city with a great reputation: Mecca.",
+   "set": "map",
+   "cam": {
+    "shot": "mecca"
+   },
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 6,
+     "size": 30,
+     "from": 0.4
+    }
+   ]
+  },
+  {
+   "text": "At its centre stood the Kaaba. Muslims believe that Prophet Abraham and his son Ishmael, peace be upon them, raised its foundations as a house for the worship of the One God.",
+   "set": "mecca_free",
+   "cam": {
+    "shot": "kaaba",
+    "orbit": 2
+   }
+  },
+  {
+   "text": "But over the centuries, idols had filled the sanctuary — about three hundred and sixty of them. Each tribe had its own gods of stone.",
+   "set": "mecca",
+   "cam": {
+    "shot": "plaza",
+    "orbit": 1.5
+   },
+   "actors": [
+    {
+     "n": 40,
+     "pos": [
+      0,
+      40
+     ],
+     "spread": [
+      60,
+      10
+     ],
+     "pose": [
+      "stand",
+      "point",
+      "dua"
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The Arabs were proud of their poetry, their courage and their hospitality. But tribal feuds could last for generations, the weak had almost no one to protect them, and some even buried their newborn daughters alive.",
+   "set": "mecca",
+   "cam": {
+    "shot": "street",
+    "yaw": 170,
+    "orbit": 1
+   },
+   "actors": [
+    {
+     "n": 10,
+     "form": "line",
+     "path": [
+      [
+       60,
+       132
+      ],
+      [
+       102,
+       88
+      ]
+     ],
+     "speed": 1.2,
+     "pose": "walk",
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 2.2
+    },
+    {
+     "n": 8,
+     "pos": [
+      86,
+      106
+     ],
+     "spread": [
+      8,
+      6
+     ],
+     "pose": [
+      "stand",
+      "point"
+     ],
+     "face": [
+      80,
+      110
+     ],
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mecca lived on trade. Every winter its caravans travelled south to Yemen, and every summer north to Syria.",
+   "set": "desert",
+   "cam": {
+    "shot": "road",
+    "target": [
+     -12,
+     2,
+     0
+    ],
+    "dist": 50,
+    "yaw": 8,
+    "orbit": 1
+   },
+   "actors": [
+    {
+     "n": 12,
+     "kind": "camel",
+     "form": "line",
+     "path": [
+      [
+       -20,
+       6
+      ],
+      [
+       80,
+       -6
+      ]
+     ],
+     "speed": 2.2,
+     "gap": 3.2
+    },
+    {
+     "n": 4,
+     "form": "line",
+     "path": [
+      [
+       -16,
+       9
+      ],
+      [
+       84,
+       -3
+      ]
+     ],
+     "speed": 2.2,
+     "gap": 9,
+     "pose": "walk",
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "hold": "staff"
+    }
+   ]
+  },
+  {
+   "text": "Around the year 570, Abraha, the ruler of Yemen, marched north with a great army — and at least one war elephant. His goal was to destroy the Kaaba.",
+   "set": "map",
+   "cam": {
+    "shot": "yemen"
+   },
+   "chapter": "The Year of the Elephant",
+   "year": "c. 570 CE",
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Sana'a",
+     "ll": [
+      44.2,
+      15.35
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       44.2,
+       15.35
+      ],
+      [
+       43.4,
+       17.6
+      ],
+      [
+       42.0,
+       19.6
+      ],
+      [
+       40.6,
+       20.9
+      ],
+      [
+       39.83,
+       21.42
+      ]
+     ],
+     "color": "#a8322a",
+     "y": 6,
+     "width": 4,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "text": "The Meccans could not fight such an army. They withdrew into the mountains. Their leader, Abdul Muttalib, said: 'The House has a Lord who will protect it.'",
+   "set": "mecca",
+   "cam": {
+    "shot": "hills",
+    "target": [
+     -140,
+     2,
+     -85
+    ],
+    "dist": 70,
+    "yaw": 120,
+    "orbit": 1
+   },
+   "actors": [
+    {
+     "n": 26,
+     "form": "line",
+     "path": [
+      [
+       -120,
+       -70
+      ],
+      [
+       -160,
+       -95
+      ],
+      [
+       -200,
+       -110
+      ]
+     ],
+     "speed": 1.3,
+     "gap": 2.4,
+     "pose": "walk",
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    },
+    {
+     "n": 14,
+     "kind": "sheep",
+     "form": "line",
+     "path": [
+      [
+       -125,
+       -60
+      ],
+      [
+       -165,
+       -85
+      ],
+      [
+       -200,
+       -100
+      ]
+     ],
+     "speed": 1.1,
+     "gap": 1.6
+    }
+   ]
+  },
+  {
+   "text": "According to the traditional accounts, when the army was ordered forward, the great elephant knelt down, and would not march toward the Kaaba.",
+   "set": "mecca_base",
+   "cam": {
+    "shot": "outskirts",
+    "orbit": 0.6
+   },
+   "props": [
+    {
+     "type": "elephant",
+     "pos": [
+      15,
+      505
+     ],
+     "path": [
+      [
+       15,
+       505
+      ],
+      [
+       12,
+       445
+      ]
+     ],
+     "kneel": 0.62
+    }
+   ],
+   "actors": [
+    {
+     "n": 90,
+     "form": "rows",
+     "cols": 15,
+     "path": [
+      [
+       30,
+       560
+      ],
+      [
+       24,
+       485
+      ]
+     ],
+     "dur": 8,
+     "pose": "walk",
+     "hold": "spear",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "gap": 1.6
+    },
+    {
+     "n": 12,
+     "mount": "horse",
+     "form": "rows",
+     "cols": 6,
+     "path": [
+      [
+       -22,
+       555
+      ],
+      [
+       -20,
+       480
+      ]
+     ],
+     "dur": 8,
+     "hold": "spear",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then flocks of birds came, carrying stones of baked clay, and the army was destroyed. The Quran remembers this in Surah al-Fil, the Chapter of the Elephant.",
+   "set": "mecca_base",
+   "cam": {
+    "shot": "outskirts",
+    "dist": 110,
+    "pitch": 16,
+    "orbit": 0.8
+   },
+   "props": [
+    {
+     "type": "elephant",
+     "pos": [
+      12,
+      445
+     ],
+     "kneel": 0
+    }
+   ],
+   "actors": [
+    {
+     "n": 90,
+     "form": "scatter",
+     "pos": [
+      18,
+      485
+     ],
+     "spread": [
+      60,
+      34
+     ],
+     "pose": [
+      "walk",
+      "stand"
+     ],
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "hold": "spear"
+    }
+   ],
+   "fx": [
+    {
+     "type": "birds",
+     "from": [
+      190,
+      60,
+      470
+     ],
+     "to": [
+      -160,
+      34,
+      470
+     ],
+     "n": 140,
+     "drop": true,
+     "spread": 80,
+     "size": 3.2
+    }
+   ],
+   "verse": {
+    "ar": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ",
+    "en": "“And He sent against them birds in flocks, striking them with stones of baked clay.” — al-Fil 105:3–4"
+   }
+  },
+  {
+   "text": "In that same year — the Year of the Elephant — a baby boy was born in Mecca, to the clan of Banu Hashim. His grandfather named him Muhammad: the Praised One.",
+   "set": "mecca",
+   "cam": {
+    "shot": "wide",
+    "orbit": 1.2,
+    "zoom": -0.15
+   },
+   "time": "night",
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      66,
+      96
+     ],
+     "y": 5,
+     "size": 26,
+     "color": "#ffd38a",
+     "from": 0.25,
+     "alpha": 0.9
+    }
+   ]
+  },
+  {
+   "text": "His father, Abdullah, had died a few months before he was born.",
+   "set": "desert_camp",
+   "cam": {
+    "shot": "wide",
+    "dist": 95,
+    "pitch": 15,
+    "yaw": 200,
+    "orbit": 1
+   },
+   "time": "dusk",
+   "chapter": "An Orphan in the Desert"
+  },
+  {
+   "text": "As was the custom of Mecca's noble families, the baby was sent to the desert, to be nursed by a Bedouin woman named Halimah, of the tribe of Banu Saad. There he grew up strong, in the clean air and pure Arabic of the open desert.",
+   "set": "desert_camp",
+   "cam": {
+    "shot": "wide",
+    "target": [
+     0,
+     2,
+     0
+    ],
+    "dist": 70,
+    "pitch": 14,
+    "orbit": 1.2
+   },
+   "actors": [
+    {
+     "n": 30,
+     "kind": "sheep",
+     "pos": [
+      -18,
+      22
+     ],
+     "spread": [
+      22,
+      14
+     ]
+    },
+    {
+     "n": 6,
+     "kind": "camel",
+     "pos": [
+      24,
+      -10
+     ],
+     "spread": [
+      18,
+      10
+     ],
+     "face": 60
+    }
+   ]
+  },
+  {
+   "text": "When he was six, his mother, Aminah, fell ill and died on the road home from a visit to Yathrib. Two years later, his loving grandfather died too.",
+   "set": "desert",
+   "cam": {
+    "shot": "wide",
+    "dist": 58,
+    "pitch": 9,
+    "orbit": 0.6
+   },
+   "time": "dusk",
+   "actors": [
+    {
+     "n": 3,
+     "kind": "camel",
+     "form": "line",
+     "path": [
+      [
+       -28,
+       8
+      ],
+      [
+       50,
+       -12
+      ]
+     ],
+     "speed": 1.2,
+     "gap": 3.5
+    }
+   ]
+  },
+  {
+   "text": "The orphan boy was taken in by his uncle, Abu Talib — a respected man, but not a wealthy one — who loved him like his own son.",
+   "set": "mecca",
+   "cam": {
+    "shot": "street",
+    "orbit": 1,
+    "yaw": 160,
+    "dist": 24
+   },
+   "actors": [
+    {
+     "n": 6,
+     "form": "line",
+     "path": [
+      [
+       62,
+       128
+      ],
+      [
+       100,
+       90
+      ]
+     ],
+     "speed": 1.0,
+     "pose": "walk",
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 3
+    }
+   ]
+  },
+  {
+   "text": "As a boy, he herded sheep on the hills around Mecca for a small wage. Later he would say that every prophet sent by Allah had been a shepherd.",
+   "set": "mecca",
+   "cam": {
+    "shot": "hills",
+    "dist": 60,
+    "orbit": 1.5
+   },
+   "actors": [
+    {
+     "n": 45,
+     "kind": "sheep",
+     "pos": [
+      -170,
+      -105
+     ],
+     "spread": [
+      30,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He grew into a young man known for one quality above all: honesty. The people of Mecca called him al-Amin — the Trustworthy — and left their valuables in his care.",
+   "set": "mecca",
+   "cam": {
+    "shot": "street",
+    "orbit": 1
+   },
+   "chapter": "Al-Amin: The Trustworthy",
+   "year": "c. 595 CE",
+   "actors": [
+    {
+     "n": 14,
+     "pos": [
+      80,
+      104
+     ],
+     "spread": [
+      14,
+      8
+     ],
+     "pose": [
+      "stand",
+      "point",
+      "stand"
+     ],
+     "face": [
+      80,
+      100
+     ],
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    },
+    {
+     "n": 4,
+     "kind": "camel",
+     "pos": [
+      92,
+      118
+     ],
+     "spread": [
+      8,
+      5
+     ],
+     "face": 40
+    }
+   ]
+  },
+  {
+   "text": "A wealthy and respected merchant, Khadijah, hired him to take her trade caravan north to Syria.",
+   "set": "map",
+   "cam": {
+    "shot": "north"
+   },
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Busra, Syria",
+     "ll": [
+      36.48,
+      32.52
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       39.83,
+       21.42
+      ],
+      [
+       39.3,
+       23.2
+      ],
+      [
+       39.61,
+       24.47
+      ],
+      [
+       38.4,
+       26.6
+      ],
+      [
+       36.6,
+       28.4
+      ],
+      [
+       36.1,
+       30.6
+      ],
+      [
+       36.48,
+       32.52
+      ]
+     ],
+     "color": "#d9a441",
+     "y": 6,
+     "width": 4
+    }
+   ]
+  },
+  {
+   "text": "He returned with great profit — and her servant, who travelled with him, told her about his honesty and character on the journey.",
+   "set": "desert",
+   "cam": {
+    "shot": "road",
+    "target": [
+     18,
+     2,
+     0
+    ],
+    "dist": 50,
+    "yaw": 188,
+    "orbit": 1.2
+   },
+   "actors": [
+    {
+     "n": 16,
+     "kind": "camel",
+     "form": "line",
+     "path": [
+      [
+       40,
+       -8
+      ],
+      [
+       -90,
+       8
+      ]
+     ],
+     "speed": 2.2,
+     "gap": 3.2
+    },
+    {
+     "n": 5,
+     "form": "line",
+     "path": [
+      [
+       44,
+       -4
+      ],
+      [
+       -86,
+       12
+      ]
+     ],
+     "speed": 2.2,
+     "gap": 10,
+     "pose": "walk",
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "hold": "staff"
+    }
+   ]
+  },
+  {
+   "text": "Impressed by his integrity, Khadijah proposed marriage. He was twenty-five. Their marriage would last about twenty-five years — a bond of love, loyalty and support.",
+   "set": "mecca",
+   "cam": {
+    "shot": "aerial",
+    "orbit": 1
+   },
+   "time": "dusk"
+  },
+  {
+   "text": "When he was thirty-five, the tribe of Quraysh rebuilt the Kaaba. But when it was time to put the sacred Black Stone back into the wall, the clans almost went to war over who would have the honour.",
+   "set": "mecca_build",
+   "cam": {
+    "shot": "kaaba",
+    "dist": 60,
+    "orbit": 1.5
+   },
+   "year": "c. 605 CE",
+   "actors": [
+    {
+     "n": 10,
+     "form": "line",
+     "path": [
+      [
+       30,
+       40
+      ],
+      [
+       8,
+       9
+      ]
+     ],
+     "speed": 1.0,
+     "pose": "carry",
+     "hold": "brick",
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 2.5
+    },
+    {
+     "n": 8,
+     "pos": [
+      -10,
+      16
+     ],
+     "spread": [
+      6,
+      4
+     ],
+     "pose": [
+      "point",
+      "stand"
+     ],
+     "face": [
+      8,
+      16
+     ],
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    },
+    {
+     "n": 8,
+     "pos": [
+      8,
+      16
+     ],
+     "spread": [
+      6,
+      4
+     ],
+     "pose": [
+      "point",
+      "stand"
+     ],
+     "face": [
+      -10,
+      16
+     ],
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    },
+    {
+     "n": 8,
+     "pos": [
+      0,
+      24
+     ],
+     "spread": [
+      8,
+      4
+     ],
+     "pose": [
+      "point",
+      "stand"
+     ],
+     "face": [
+      0,
+      15
+     ],
+     "robe": [
+      "#6d7f8f",
+      "#55606b"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "They agreed that the next man to enter the sanctuary would decide. It was al-Amin. He placed the stone on a cloak, asked a leader from each clan to hold its edge, and together they lifted it. Then he set it in place with his own hands.",
+   "set": "mecca_build",
+   "cam": {
+    "shot": "kaaba",
+    "target": [
+     0,
+     1.4,
+     9
+    ],
+    "dist": 11,
+    "pitch": 16,
+    "yaw": 20,
+    "orbit": 2
+   },
+   "props": [
+    {
+     "type": "cloak",
+     "pos": [
+      0,
+      9
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "n": 1,
+     "pos": [
+      -1.7,
+      8.0
+     ],
+     "pose": "hold",
+     "face": [
+      0,
+      9
+     ],
+     "robe": "#7a3b2e",
+     "wrap": "#3a2f2a"
+    },
+    {
+     "n": 1,
+     "pos": [
+      1.7,
+      8.0
+     ],
+     "pose": "hold",
+     "face": [
+      0,
+      9
+     ],
+     "robe": "#c2a57e",
+     "wrap": "#f4f0e6"
+    },
+    {
+     "n": 1,
+     "pos": [
+      -1.7,
+      10.0
+     ],
+     "pose": "hold",
+     "face": [
+      0,
+      9
+     ],
+     "robe": "#6d7f8f",
+     "wrap": "#e8dcc4"
+    },
+    {
+     "n": 1,
+     "pos": [
+      1.7,
+      10.0
+     ],
+     "pose": "hold",
+     "face": [
+      0,
+      9
+     ],
+     "robe": "#7d5f45",
+     "wrap": "#d9c7a5"
+    },
+    {
+     "n": 24,
+     "form": "circle",
+     "r": 6,
+     "pos": [
+      0,
+      9
+     ],
+     "face": [
+      0,
+      9
+     ],
+     "pose": "stand",
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a",
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.4
+    }
+   ]
+  },
+  {
+   "text": "As he approached forty, he began to seek solitude. He would climb a mountain outside Mecca — later called Jabal an-Nur, the Mountain of Light — to a small cave named Hira.",
+   "set": "hira",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.8
+   },
+   "chapter": "The Cave of Hira",
+   "year": "610 CE"
+  },
+  {
+   "text": "There he would spend days and nights in reflection and worship, far from the idols and the noise of the city below.",
+   "set": "hira",
+   "cam": {
+    "shot": "view"
+   },
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      -760,
+      760
+     ],
+     "y": 4,
+     "size": 40,
+     "color": "#ffcf7a",
+     "alpha": 0.5
+    },
+    {
+     "type": "glow",
+     "at": [
+      -860,
+      700
+     ],
+     "y": 4,
+     "size": 30,
+     "color": "#ffcf7a",
+     "alpha": 0.4
+    }
+   ]
+  },
+  {
+   "text": "One night in the month of Ramadan, in the year 610, the angel Jibril came to him and said: 'Read!' He replied: 'I am not one who reads.'",
+   "set": "hira",
+   "cam": {
+    "shot": "cave"
+   },
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      -52,
+      46
+     ],
+     "y": 1.6,
+     "size": 9,
+     "from": 0.35
+    }
+   ]
+  },
+  {
+   "text": "Three times the command came. Then the first words of the Quran were revealed: 'Read, in the name of your Lord who created.'",
+   "set": "hira",
+   "cam": {
+    "shot": "summit",
+    "orbit": 0.6
+   },
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      -52,
+      46
+     ],
+     "y": 2,
+     "size": 26,
+     "beam": 5,
+     "from": 0.05
+    }
+   ],
+   "verse": {
+    "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+    "en": "“Read, in the name of your Lord who created.” — al-Alaq 96:1"
+   }
+  },
+  {
+   "text": "Trembling, he hurried home and said to his wife: 'Cover me, cover me.' Khadijah comforted him: 'By Allah, Allah will never disgrace you. You keep ties with your family, you help the weak, you honour your guests, and you stand by people in hardship.'",
+   "set": "mecca",
+   "cam": {
+    "shot": "street_night",
+    "orbit": 0.8
+   },
+   "time": "night",
+   "props": [
+    {
+     "type": "house",
+     "pos": [
+      80,
+      100
+     ],
+     "size": [
+      9,
+      4.5,
+      8
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      80,
+      104.6
+     ],
+     "y": 1.8,
+     "size": 9,
+     "color": "#ffc46b",
+     "alpha": 0.9
+    }
+   ]
+  },
+  {
+   "text": "She became the first person to believe in his message. His mission had begun.",
+   "set": "mecca",
+   "cam": {
+    "shot": "wide",
+    "orbit": 1.2
+   },
+   "time": "dawn"
+  },
+  {
+   "text": "For about three years, the message was shared quietly, with family and close friends. Among the first to believe were his close friend Abu Bakr, his young cousin Ali, and Zayd ibn Harithah.",
+   "set": "mecca",
+   "cam": {
+    "shot": "street_night",
+    "orbit": 0.8
+   },
+   "time": "night",
+   "chapter": "The Call",
+   "year": "613 CE",
+   "props": [
+    {
+     "type": "house",
+     "pos": [
+      80,
+      100
+     ],
+     "size": [
+      9,
+      4.5,
+      8
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      80,
+      104.6
+     ],
+     "y": 1.8,
+     "size": 8,
+     "color": "#ffc46b",
+     "alpha": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Then came the command to call openly. He climbed the hill of Safa and called out to the clans of Quraysh: 'If I told you that an army was behind this hill, about to attack you, would you believe me?' They said: 'Yes. We have never known you to lie.'",
+   "set": "mecca",
+   "cam": {
+    "shot": "safa",
+    "orbit": 0.8
+   },
+   "actors": [
+    {
+     "id": "safa",
+     "n": 90,
+     "pos": [
+      112,
+      58
+     ],
+     "spread": [
+      34,
+      30
+     ],
+     "pose": "stand",
+     "face": [
+      150,
+      40
+     ],
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a",
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5",
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "'Then I am a warner to you, before a severe punishment.' His message was simple: there is no god but Allah. Worship Him alone. Be truthful, keep your promises, and care for the orphan and the poor.",
+   "set": "mecca",
+   "cam": {
+    "shot": "safa",
+    "dist": 60,
+    "yaw": 230,
+    "orbit": 0.8
+   },
+   "actors": [
+    {
+     "id": "safa",
+     "n": 90,
+     "pos": [
+      112,
+      58
+     ],
+     "spread": [
+      34,
+      30
+     ],
+     "pose": [
+      "stand",
+      "point",
+      "stand"
+     ],
+     "face": [
+      150,
+      40
+     ],
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a",
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5",
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The leaders of Quraysh saw this as a threat to their idols, their trade, and their power. Mockery soon turned to violence.",
+   "set": "mecca",
+   "cam": {
+    "shot": "plaza",
+    "orbit": 1.2
+   },
+   "chapter": "Persecution",
+   "actors": [
+    {
+     "n": 14,
+     "pos": [
+      0,
+      42
+     ],
+     "spread": [
+      16,
+      8
+     ],
+     "pose": [
+      "point",
+      "stand"
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bilal, an enslaved man of Abyssinian descent, was laid on the burning sand under the midday sun, with a heavy rock on his chest. He would only repeat: 'Ahad, Ahad' — One, One.",
+   "set": "mecca",
+   "cam": {
+    "shot": "hot",
+    "orbit": 2,
+    "zoom": -0.15
+   },
+   "props": [
+    {
+     "type": "boulder",
+     "pos": [
+      -100,
+      190
+     ],
+     "size": 1.3
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      -120,
+      120
+     ],
+     "y": 220,
+     "size": 160,
+     "color": "#fff3c8",
+     "alpha": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Sumayyah, an elderly woman, was killed for refusing to give up her faith — the first martyr of Islam. Abu Bakr spent much of his wealth freeing persecuted slaves, among them Bilal.",
+   "set": "mecca",
+   "cam": {
+    "shot": "kaaba_low",
+    "orbit": 1
+   },
+   "time": "dusk"
+  },
+  {
+   "text": "In the year 615, the Prophet advised a group of believers to seek refuge across the Red Sea, in Abyssinia, where a just Christian king, the Negus, ruled.",
+   "set": "map",
+   "cam": {
+    "shot": "redsea"
+   },
+   "chapter": "Refuge in Abyssinia",
+   "year": "615 CE",
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Aksum",
+     "ll": [
+      38.72,
+      14.13
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       39.83,
+       21.42
+      ],
+      [
+       39.1,
+       21.0
+      ],
+      [
+       38.4,
+       19.3
+      ],
+      [
+       39.3,
+       15.9
+      ],
+      [
+       38.72,
+       14.13
+      ]
+     ],
+     "color": "#d9a441",
+     "y": 6,
+     "width": 4
+    }
+   ]
+  },
+  {
+   "text": "Small groups of men and women slipped away and crossed the sea. Quraysh sent envoys after them, with gifts for the king, to demand their return.",
+   "set": "sea",
+   "cam": {
+    "shot": "open",
+    "orbit": 0.5
+   },
+   "props": [
+    {
+     "type": "boat",
+     "pos": [
+      0,
+      -300
+     ],
+     "path": [
+      [
+       -60,
+       -290
+      ],
+      [
+       50,
+       -320
+      ]
+     ],
+     "y": -2.5
+    }
+   ]
+  },
+  {
+   "text": "The Negus summoned the Muslims to his court. Their spokesman, Jafar ibn Abi Talib, described how Islam had changed their lives, and recited verses from Surah Maryam, about Mary and Jesus, peace be upon them.",
+   "set": "abyssinia",
+   "cam": {
+    "shot": "stelae",
+    "orbit": 1
+   }
+  },
+  {
+   "text": "The king wept. He declared that this message and the message of Jesus came from the same source, and he refused to hand them over. The refugees lived safely in his land for years.",
+   "set": "abyssinia",
+   "cam": {
+    "shot": "wide",
+    "orbit": 1
+   }
+  },
+  {
+   "text": "Quraysh then declared a boycott against the Prophet's clan, Banu Hashim, and their allies Banu al-Muttalib. No one was to trade with them, or marry with them. For about three years they lived confined to a narrow valley, at times eating leaves to survive.",
+   "set": "valley",
+   "cam": {
+    "shot": "wide",
+    "dist": 115,
+    "orbit": 0.8
+   },
+   "chapter": "The Year of Sorrow",
+   "year": "619 CE",
+   "actors": [
+    {
+     "n": 10,
+     "pos": [
+      0,
+      10
+     ],
+     "spread": [
+      14,
+      30
+     ],
+     "pose": [
+      "sit",
+      "sit",
+      "mourn"
+     ],
+     "face": 0,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Soon after the boycott ended, the Prophet lost his uncle Abu Talib, his protector — and then his beloved wife, Khadijah. That year became known as the Year of Sorrow.",
+   "set": "mecca",
+   "cam": {
+    "shot": "aerial",
+    "orbit": 0.6,
+    "zoom": 0.08
+   },
+   "time": "dusk"
+  },
+  {
+   "text": "Seeking new support, he walked to the town of Taif, in the mountains east of Mecca, to invite its people to Islam.",
+   "set": "map",
+   "cam": {
+    "shot": "mecca",
+    "dist": 260
+   },
+   "chapter": "The Road to Taif",
+   "year": "619 CE",
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Taif",
+     "ll": [
+      40.42,
+      21.27
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       39.83,
+       21.42
+      ],
+      [
+       40.1,
+       21.33
+      ],
+      [
+       40.42,
+       21.27
+      ]
+     ],
+     "color": "#d9a441",
+     "y": 6,
+     "width": 2.5
+    }
+   ]
+  },
+  {
+   "text": "Its leaders rejected him harshly, and set the town's youths upon him. They threw stones until his feet were covered in blood.",
+   "set": "taif",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.8
+   }
+  },
+  {
+   "text": "Wounded and exhausted, he took shelter in an orchard outside the town, and turned to his Lord in prayer.",
+   "set": "taif",
+   "cam": {
+    "shot": "garden",
+    "orbit": 1
+   }
+  },
+  {
+   "text": "On his way back, the angel Jibril came with the angel of the mountains, who offered to bring two mountains crashing down upon those who had rejected him. The Prophet refused: 'Rather, I hope that from their descendants, Allah will bring people who worship Him alone, and associate nothing with Him.'",
+   "set": "taif",
+   "cam": {
+    "shot": "road",
+    "dist": 140,
+    "pitch": 14,
+    "orbit": 0.8
+   },
+   "time": "dusk"
+  },
+  {
+   "text": "Around this time came a night like no other. The Quran says: 'Exalted is He who took His servant by night from al-Masjid al-Haram to al-Masjid al-Aqsa.'",
+   "set": "mecca",
+   "cam": {
+    "shot": "wide",
+    "orbit": 1
+   },
+   "time": "night",
+   "chapter": "The Night Journey",
+   "year": "c. 621 CE",
+   "verse": {
+    "ar": "سُبْحَـٰنَ ٱلَّذِىٓ أَسْرَىٰ بِعَبْدِهِۦ لَيْلًا مِّنَ ٱلْمَسْجِدِ ٱلْحَرَامِ إِلَى ٱلْمَسْجِدِ ٱلْأَقْصَا",
+    "en": "“Exalted is He who took His servant by night from al-Masjid al-Haram to al-Masjid al-Aqsa.” — al-Isra 17:1"
+   }
+  },
+  {
+   "text": "In a single night, the Prophet was taken from Mecca to Jerusalem, where he led the earlier prophets in prayer.",
+   "set": "map",
+   "cam": {
+    "shot": "north",
+    "dist": 980
+   },
+   "time": "night",
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Jerusalem",
+     "ll": [
+      35.23,
+      31.78
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "streak",
+     "ll_path": [
+      [
+       39.83,
+       21.42
+      ],
+      [
+       37.6,
+       26.5
+      ],
+      [
+       35.23,
+       31.78
+      ]
+     ],
+     "y": 8,
+     "lift": 70,
+     "width": 2.5,
+     "color": "#fff0c0",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "text": "From there, he was raised up through the heavens. On this journey, the Miraj, the five daily prayers were made obligatory for the believers.",
+   "set": "jerusalem",
+   "cam": {
+    "shot": "ascent"
+   },
+   "fx": [
+    {
+     "type": "streak",
+     "path": [
+      [
+       0,
+       12,
+       0
+      ],
+      [
+       20,
+       300,
+       -20
+      ],
+      [
+       -40,
+       900,
+       40
+      ],
+      [
+       0,
+       2400,
+       0
+      ]
+     ],
+     "width": 3,
+     "dur": 0.75,
+     "color": "#fff0c0"
+    }
+   ]
+  },
+  {
+   "text": "The next morning, many in Mecca mocked the story. But Abu Bakr said: 'If he said it, then it is true.' From then on, he was called as-Siddiq: the one who affirms the truth.",
+   "set": "mecca",
+   "cam": {
+    "shot": "plaza",
+    "orbit": 1
+   },
+   "time": "dawn",
+   "actors": [
+    {
+     "n": 24,
+     "pos": [
+      10,
+      42
+     ],
+     "spread": [
+      30,
+      14
+     ],
+     "pose": [
+      "point",
+      "stand",
+      "stand"
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "robe": [
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a",
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5",
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Hope came from the north. Pilgrims from the city of Yathrib met the Prophet in secret at Aqabah, near Mina. They accepted Islam, and pledged to protect him as they protected their own families.",
+   "set": "mecca",
+   "cam": {
+    "shot": "aqaba",
+    "orbit": 1.5
+   },
+   "time": "night",
+   "chapter": "The Hijrah",
+   "year": "622 CE",
+   "actors": [
+    {
+     "n": 14,
+     "form": "circle",
+     "r": 3.2,
+     "pos": [
+      -140,
+      -170
+     ],
+     "pose": "sit",
+     "face": [
+      -140,
+      -170
+     ],
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.3
+    }
+   ]
+  },
+  {
+   "text": "Quietly, in small groups, the Muslims of Mecca began to leave their homes, and set off for Yathrib.",
+   "set": "mecca",
+   "cam": {
+    "shot": "street_night",
+    "orbit": 0.8
+   },
+   "time": "night",
+   "actors": [
+    {
+     "n": 8,
+     "form": "line",
+     "path": [
+      [
+       90,
+       98
+      ],
+      [
+       86,
+       114
+      ],
+      [
+       80,
+       134
+      ]
+     ],
+     "speed": 1.3,
+     "pose": "carry",
+     "hold": "brick",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 2.6
+    },
+    {
+     "n": 3,
+     "kind": "camel",
+     "form": "line",
+     "path": [
+      [
+       94,
+       94
+      ],
+      [
+       90,
+       110
+      ],
+      [
+       84,
+       130
+      ]
+     ],
+     "speed": 1.3,
+     "gap": 3.4
+    }
+   ]
+  },
+  {
+   "text": "Quraysh decided to kill him. Young men from every clan would surround his house and strike together, so that no single clan could be blamed. That night, Ali lay down in the Prophet's bed — and the Prophet left the house unseen.",
+   "set": "mecca",
+   "cam": {
+    "shot": "street_night",
+    "target": [
+     80,
+     2,
+     100
+    ],
+    "dist": 36,
+    "orbit": 1
+   },
+   "time": "night",
+   "props": [
+    {
+     "type": "house",
+     "pos": [
+      80,
+      100
+     ],
+     "size": [
+      9,
+      4.5,
+      8
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "n": 12,
+     "form": "circle",
+     "r": 7.5,
+     "pos": [
+      80,
+      100
+     ],
+     "pose": "stand",
+     "hold": "sword",
+     "face": [
+      80,
+      104
+     ],
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "gap": 3.6
+    }
+   ]
+  },
+  {
+   "text": "With Abu Bakr, he hid for three nights in the Cave of Thawr, south of Mecca. Quraysh offered a reward of a hundred camels for his capture.",
+   "set": "thawr",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.6
+   }
+  },
+  {
+   "text": "The searchers came right up to the mouth of the cave. Abu Bakr whispered his fear. The Prophet replied: 'Do not grieve. Indeed, Allah is with us.'",
+   "set": "thawr",
+   "cam": {
+    "shot": "cave",
+    "dist": 26,
+    "orbit": 0.4
+   },
+   "actors": [
+    {
+     "n": 5,
+     "form": "line",
+     "path": [
+      [
+       18,
+       91
+      ],
+      [
+       30,
+       92
+      ],
+      [
+       44,
+       91
+      ]
+     ],
+     "speed": 0.8,
+     "gap": 2.4,
+     "pose": "walk",
+     "hold": "staff",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ],
+   "verse": {
+    "ar": "لَا تَحْزَنْ إِنَّ ٱللَّهَ مَعَنَا",
+    "en": "“Do not grieve; indeed Allah is with us.” — at-Tawbah 9:40"
+   }
+  },
+  {
+   "text": "When the search died down, they set out with a hired guide, travelling north along a little-used route near the coast.",
+   "set": "map",
+   "cam": {
+    "shot": "hejaz"
+   },
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Yathrib",
+     "ll": [
+      39.61,
+      24.47
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       39.83,
+       21.42
+      ],
+      [
+       39.86,
+       21.33
+      ],
+      [
+       39.3,
+       21.75
+      ],
+      [
+       39.0,
+       22.6
+      ],
+      [
+       38.65,
+       23.4
+      ],
+      [
+       39.15,
+       24.15
+      ],
+      [
+       39.61,
+       24.47
+      ]
+     ],
+     "color": "#d9a441",
+     "y": 6,
+     "width": 3,
+     "dur": 0.85
+    }
+   ]
+  },
+  {
+   "text": "In the year 622, about two weeks after leaving Mecca, they reached Yathrib. Its people poured out to welcome him. The city would become known as Madinat an-Nabi — the City of the Prophet: Medina.",
+   "set": "medina_base",
+   "cam": {
+    "shot": "arrival",
+    "orbit": 0.8
+   },
+   "actors": [
+    {
+     "n": 70,
+     "pos": [
+      -9,
+      300
+     ],
+     "spread": [
+      6,
+      70
+     ],
+     "pose": [
+      "cheer",
+      "stand",
+      "cheer"
+     ],
+     "face": 90,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    },
+    {
+     "n": 70,
+     "pos": [
+      9,
+      300
+     ],
+     "spread": [
+      6,
+      70
+     ],
+     "pose": [
+      "cheer",
+      "stand",
+      "cheer"
+     ],
+     "face": -90,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "This migration — the Hijrah — marks the beginning of the Islamic calendar.",
+   "set": "medina_base",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.8
+   },
+   "time": "dusk"
+  },
+  {
+   "text": "His first project was a mosque. He worked with his own hands, carrying bricks alongside his companions. Its walls were mud brick, its pillars were palm trunks, and its roof was made of palm leaves.",
+   "set": "medina_build",
+   "cam": {
+    "shot": "mosque",
+    "dist": 60,
+    "orbit": 1.5
+   },
+   "chapter": "Building a Community",
+   "year": "622 CE",
+   "actors": [
+    {
+     "n": 12,
+     "form": "line",
+     "path": [
+      [
+       30,
+       40
+      ],
+      [
+       12,
+       18
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "speed": 1.0,
+     "pose": "carry",
+     "hold": "brick",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 2.4
+    },
+    {
+     "n": 10,
+     "pos": [
+      0,
+      -10
+     ],
+     "spread": [
+      28,
+      14
+     ],
+     "pose": [
+      "dig",
+      "hold",
+      "dig"
+     ],
+     "hold": "shovel",
+     "face": 0,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mosque became the heart of the city: a place of prayer and learning, a shelter for the poor, and the centre of the community.",
+   "set": "medina",
+   "cam": {
+    "shot": "inside",
+    "orbit": 0.4
+   },
+   "actors": [
+    {
+     "n": 48,
+     "form": "rows",
+     "cols": 12,
+     "pos": [
+      0,
+      -6.5
+     ],
+     "face": 180,
+     "pose": "pray",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.15,
+     "jitter": 0
+    }
+   ]
+  },
+  {
+   "text": "He paired emigrants from Mecca with helpers from Medina as brothers, who shared their homes and their wealth.",
+   "set": "medina",
+   "cam": {
+    "shot": "palms",
+    "dist": 50,
+    "orbit": 1
+   },
+   "actors": [
+    {
+     "n": 16,
+     "pos": [
+      300,
+      250
+     ],
+     "spread": [
+      24,
+      14
+     ],
+     "pose": [
+      "stand",
+      "point",
+      "stand"
+     ],
+     "face": [
+      300,
+      250
+     ],
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And he agreed a charter with the people of the city, including its Jewish tribes, setting out rights and duties for all, and making Medina one community.",
+   "set": "medina",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.8
+   }
+  },
+  {
+   "text": "In the year 624, near the wells of Badr, about three hundred and thirteen Muslims faced a Meccan army of around one thousand.",
+   "set": "map",
+   "cam": {
+    "shot": "hejaz"
+   },
+   "chapter": "The Battle of Badr",
+   "year": "624 CE",
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Medina",
+     "ll": [
+      39.61,
+      24.47
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Badr",
+     "ll": [
+      38.77,
+      23.73
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       39.83,
+       21.42
+      ],
+      [
+       39.2,
+       22.4
+      ],
+      [
+       38.77,
+       23.73
+      ]
+     ],
+     "color": "#a8322a",
+     "y": 6,
+     "width": 3,
+     "dur": 0.6
+    },
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       39.61,
+       24.47
+      ],
+      [
+       39.2,
+       24.1
+      ],
+      [
+       38.77,
+       23.73
+      ]
+     ],
+     "color": "#e8dcc4",
+     "y": 6,
+     "width": 3,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "text": "The night before the battle, rain fell. It refreshed the believers and made the sand firm beneath their feet. The Prophet spent the night in prayer.",
+   "set": "badr",
+   "cam": {
+    "shot": "wells",
+    "orbit": 0.8
+   },
+   "time": "night",
+   "actors": [
+    {
+     "n": 50,
+     "pos": [
+      0,
+      20
+     ],
+     "spread": [
+      50,
+      26
+     ],
+     "pose": [
+      "sit",
+      "sit",
+      "dua"
+     ],
+     "face": 0,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "rain",
+     "box": 70
+    }
+   ]
+  },
+  {
+   "text": "At dawn, the armies met. Against the odds, and by Allah's help, the Muslims won a decisive victory, and many of the leaders of Quraysh were killed.",
+   "set": "badr",
+   "cam": {
+    "shot": "front",
+    "dist": 80,
+    "orbit": 1.2
+   },
+   "time": "dawn",
+   "actors": [
+    {
+     "n": 150,
+     "form": "rows",
+     "cols": 30,
+     "path": [
+      [
+       0,
+       30
+      ],
+      [
+       0,
+       8
+      ]
+     ],
+     "dur": 6,
+     "face": 180,
+     "pose": "fight",
+     "hold": "sword",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.3
+    },
+    {
+     "n": 260,
+     "form": "rows",
+     "cols": 40,
+     "path": [
+      [
+       0,
+       -40
+      ],
+      [
+       0,
+       -14
+      ]
+     ],
+     "dur": 6,
+     "face": 0,
+     "pose": "fight",
+     "hold": "spear",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "gap": 1.3
+    },
+    {
+     "n": 30,
+     "mount": "horse",
+     "form": "rows",
+     "cols": 15,
+     "pos": [
+      0,
+      -34
+     ],
+     "face": 0,
+     "hold": "spear",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The Quran calls that day 'the Day of the Criterion' — the day that separated truth from falsehood.",
+   "set": "badr",
+   "cam": {
+    "shot": "wide",
+    "orbit": 1
+   },
+   "actors": [
+    {
+     "n": 150,
+     "form": "rows",
+     "cols": 30,
+     "pos": [
+      0,
+      8
+     ],
+     "face": 180,
+     "pose": [
+      "stand",
+      "dua"
+     ],
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.3
+    },
+    {
+     "n": 120,
+     "form": "scatter",
+     "path": [
+      [
+       0,
+       -30
+      ],
+      [
+       0,
+       -260
+      ]
+     ],
+     "dur": 9,
+     "pose": "walk",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "spread": [
+      70,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A year later, Quraysh returned with about three thousand men. Some seven hundred Muslims met them beneath Mount Uhud, just north of Medina.",
+   "set": "uhud",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.8
+   },
+   "chapter": "The Battle of Uhud",
+   "year": "625 CE",
+   "actors": [
+    {
+     "n": 160,
+     "form": "rows",
+     "cols": 32,
+     "pos": [
+      60,
+      -230
+     ],
+     "face": 0,
+     "pose": "stand",
+     "hold": "spear",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.4
+    },
+    {
+     "n": 50,
+     "form": "rows",
+     "cols": 10,
+     "pos": [
+      -120,
+      -121
+     ],
+     "face": 20,
+     "hold": "bow",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.4
+    },
+    {
+     "n": 280,
+     "form": "rows",
+     "cols": 40,
+     "pos": [
+      70,
+      -60
+     ],
+     "face": 180,
+     "pose": "stand",
+     "hold": "spear",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "gap": 1.4
+    },
+    {
+     "n": 40,
+     "mount": "horse",
+     "form": "rows",
+     "cols": 10,
+     "pos": [
+      -60,
+      -40
+     ],
+     "face": 180,
+     "hold": "spear",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The Prophet placed fifty archers on a small hill, with one firm order: 'Do not leave your position — even if you see us winning, or being killed.'",
+   "set": "uhud",
+   "cam": {
+    "shot": "hill",
+    "orbit": 1.2
+   },
+   "actors": [
+    {
+     "n": 50,
+     "form": "rows",
+     "cols": 10,
+     "pos": [
+      -120,
+      -121
+     ],
+     "face": 20,
+     "hold": "bow",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.3,
+     "jitter": 0.15
+    }
+   ]
+  },
+  {
+   "text": "The Muslims were winning. Seeing the enemy flee, most of the archers came down for the spoils.",
+   "set": "uhud",
+   "cam": {
+    "shot": "plain",
+    "target": [
+     -50,
+     2,
+     -80
+    ],
+    "dist": 110,
+    "orbit": 1
+   },
+   "actors": [
+    {
+     "n": 40,
+     "form": "scatter",
+     "path": [
+      [
+       -120,
+       -121
+      ],
+      [
+       -60,
+       -80
+      ],
+      [
+       10,
+       -40
+      ]
+     ],
+     "dur": 9,
+     "pose": "walk",
+     "hold": "bow",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "spread": [
+      14,
+      10
+     ]
+    },
+    {
+     "n": 10,
+     "form": "rows",
+     "cols": 5,
+     "pos": [
+      -120,
+      -122
+     ],
+     "face": 20,
+     "hold": "bow",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    },
+    {
+     "n": 200,
+     "form": "scatter",
+     "path": [
+      [
+       70,
+       -40
+      ],
+      [
+       90,
+       120
+      ]
+     ],
+     "dur": 9,
+     "pose": "walk",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "spread": [
+      60,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Khalid ibn al-Walid — then a commander of Quraysh, later one of Islam's great generals — saw the gap. His cavalry swept around the hill, and struck from behind.",
+   "set": "uhud",
+   "cam": {
+    "shot": "flank",
+    "target": [
+     -290,
+     2,
+     -120
+    ],
+    "pan": [
+     205,
+     -142
+    ],
+    "dist": 140,
+    "pitch": 20,
+    "yaw": 30,
+    "orbit": 0
+   },
+   "actors": [
+    {
+     "n": 40,
+     "mount": "horse",
+     "form": "rows",
+     "cols": 5,
+     "path": [
+      [
+       -290,
+       -120
+      ],
+      [
+       -270,
+       -240
+      ],
+      [
+       -150,
+       -265
+      ],
+      [
+       -60,
+       -262
+      ]
+     ],
+     "speed": 24,
+     "hold": "spear",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "gap": 2.6
+    },
+    {
+     "n": 10,
+     "form": "rows",
+     "cols": 5,
+     "pos": [
+      -120,
+      -122
+     ],
+     "face": 20,
+     "hold": "bow",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "In the chaos, the Prophet was wounded, and a rumour spread that he had been killed. About seventy Muslims were martyred, among them his uncle Hamzah. The lesson of Uhud was painful, and lasting: discipline and obedience matter most when victory seems certain.",
+   "set": "uhud",
+   "cam": {
+    "shot": "plain",
+    "dist": 70,
+    "orbit": 0.5
+   },
+   "time": "dusk",
+   "actors": [
+    {
+     "n": 60,
+     "pos": [
+      0,
+      -60
+     ],
+     "spread": [
+      40,
+      20
+     ],
+     "pose": [
+      "mourn",
+      "sit",
+      "dua"
+     ],
+     "face": 180,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "In 627, a coalition of about ten thousand fighters — Quraysh and their allied tribes — marched on Medina.",
+   "set": "map",
+   "cam": {
+    "shot": "hejaz"
+   },
+   "chapter": "The Battle of the Trench",
+   "year": "627 CE",
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Medina",
+     "ll": [
+      39.61,
+      24.47
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       39.83,
+       21.42
+      ],
+      [
+       39.3,
+       22.6
+      ],
+      [
+       39.4,
+       23.8
+      ],
+      [
+       39.61,
+       24.47
+      ]
+     ],
+     "color": "#a8322a",
+     "y": 6,
+     "width": 3,
+     "dur": 0.7
+    },
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       42.6,
+       26.0
+      ],
+      [
+       41.0,
+       25.2
+      ],
+      [
+       39.61,
+       24.47
+      ]
+     ],
+     "color": "#a8322a",
+     "y": 6,
+     "width": 3,
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "text": "On the advice of Salman the Persian, the Muslims did something the Arabs had never seen: they dug a deep trench across the open northern side of the city. The Prophet dug alongside them, through cold and hunger.",
+   "set": "trench",
+   "cam": {
+    "shot": "trench",
+    "orbit": 1
+   },
+   "actors": [
+    {
+     "n": 30,
+     "form": "rows",
+     "cols": 30,
+     "pos": [
+      0,
+      -71
+     ],
+     "face": 0,
+     "pose": "dig",
+     "hold": "shovel",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.6
+    },
+    {
+     "n": 16,
+     "form": "rows",
+     "cols": 16,
+     "pos": [
+      10,
+      -62
+     ],
+     "face": 180,
+     "pose": "carry",
+     "hold": "brick",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 2.2
+    }
+   ]
+  },
+  {
+   "text": "The great army arrived, and found that it could not cross. For weeks they camped on the other side.",
+   "set": "trench",
+   "cam": {
+    "shot": "camp",
+    "orbit": 0.6
+   },
+   "time": "dusk",
+   "props": [
+    {
+     "type": "tents",
+     "area": [
+      -380,
+      -620,
+      380,
+      -260
+     ],
+     "n": 140,
+     "seed": 51
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      -200,
+      -380
+     ]
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      -40,
+      -420
+     ]
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      120,
+      -360
+     ]
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      260,
+      -470
+     ]
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      -300,
+      -520
+     ]
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      40,
+      -540
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "n": 120,
+     "pos": [
+      0,
+      -300
+     ],
+     "spread": [
+      220,
+      40
+     ],
+     "pose": "stand",
+     "hold": "spear",
+     "face": 180,
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    },
+    {
+     "n": 40,
+     "mount": "horse",
+     "pos": [
+      -60,
+      -330
+     ],
+     "spread": [
+      120,
+      24
+     ],
+     "face": 180,
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then a bitter, freezing wind swept through their camp at night. It overturned their pots, put out their fires, and tore down their tents. The coalition gave up, and went home.",
+   "set": "trench",
+   "cam": {
+    "shot": "camp",
+    "dist": 200,
+    "orbit": 0.8
+   },
+   "time": "night",
+   "wind": true,
+   "props": [
+    {
+     "type": "tents",
+     "area": [
+      -380,
+      -620,
+      380,
+      -260
+     ],
+     "n": 140,
+     "seed": 51
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      -200,
+      -380
+     ],
+     "out": 0.3
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      -40,
+      -420
+     ],
+     "out": 0.35
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      120,
+      -360
+     ],
+     "out": 0.4
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      260,
+      -470
+     ],
+     "out": 0.45
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      -300,
+      -520
+     ],
+     "out": 0.5
+    },
+    {
+     "type": "campfire",
+     "pos": [
+      40,
+      -540
+     ],
+     "out": 0.55
+    }
+   ],
+   "fx": [
+    {
+     "type": "wind",
+     "at": [
+      0,
+      -380
+     ],
+     "box": 140,
+     "n": 1100,
+     "speed": 40
+    }
+   ],
+   "verse": {
+    "ar": "فَأَرْسَلْنَا عَلَيْهِمْ رِيحًا وَجُنُودًا لَّمْ تَرَوْهَا",
+    "en": "“So We sent against them a wind, and armies you did not see.” — al-Ahzab 33:9"
+   }
+  },
+  {
+   "text": "In 628, the Prophet set out for Mecca with about fourteen hundred companions, dressed as pilgrims, to perform the Umrah. Quraysh blocked their way at a place called Hudaybiyyah.",
+   "set": "hudaybiyah",
+   "cam": {
+    "shot": "camp",
+    "orbit": 0.8
+   },
+   "chapter": "The Treaty of Hudaybiyyah",
+   "year": "628 CE",
+   "actors": [
+    {
+     "n": 160,
+     "pos": [
+      0,
+      40
+     ],
+     "spread": [
+      120,
+      80
+     ],
+     "pose": [
+      "stand",
+      "walk",
+      "sit"
+     ],
+     "robe": [
+      "#f7f4ee",
+      "#efebe2"
+     ],
+     "wrap": false
+    },
+    {
+     "n": 30,
+     "kind": "camel",
+     "pos": [
+      60,
+      -40
+     ],
+     "spread": [
+      60,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Under a tree, his companions pledged to stand by him. Then a treaty was agreed: ten years of peace — and the Muslims would go home this year, and return for the Umrah the next.",
+   "set": "hudaybiyah",
+   "cam": {
+    "shot": "tree",
+    "dist": 34,
+    "orbit": 1.2
+   },
+   "actors": [
+    {
+     "n": 70,
+     "form": "circle",
+     "r": 5,
+     "pos": [
+      0,
+      0
+     ],
+     "pose": "sit",
+     "face": [
+      0,
+      0
+     ],
+     "robe": [
+      "#f7f4ee",
+      "#efebe2"
+     ],
+     "wrap": false,
+     "gap": 1.2
+    }
+   ]
+  },
+  {
+   "text": "To many, its terms seemed unfair. But the Quran called it 'a clear victory'. In the two years of peace that followed, more people embraced Islam than ever before.",
+   "set": "hudaybiyah",
+   "cam": {
+    "shot": "camp",
+    "dist": 220,
+    "orbit": 0.8
+   },
+   "actors": [
+    {
+     "n": 18,
+     "form": "line",
+     "path": [
+      [
+       0,
+       60
+      ],
+      [
+       0,
+       -160
+      ]
+     ],
+     "speed": 2.5,
+     "pose": "walk",
+     "robe": [
+      "#f7f4ee",
+      "#efebe2"
+     ],
+     "wrap": false,
+     "gap": 2.4
+    },
+    {
+     "n": 10,
+     "kind": "camel",
+     "form": "line",
+     "path": [
+      [
+       6,
+       56
+      ],
+      [
+       6,
+       -170
+      ]
+     ],
+     "speed": 2.5,
+     "gap": 3.4
+    }
+   ],
+   "verse": {
+    "ar": "إِنَّا فَتَحْنَا لَكَ فَتْحًا مُّبِينًا",
+    "en": "“Indeed, We have granted you a clear victory.” — al-Fath 48:1"
+   }
+  },
+  {
+   "text": "Then allies of Quraysh, aided by Quraysh, attacked a tribe allied to the Muslims, and the treaty was broken. In the year 630, the Prophet marched on Mecca with about ten thousand believers.",
+   "set": "map",
+   "cam": {
+    "shot": "hejaz"
+   },
+   "chapter": "The Conquest of Mecca",
+   "year": "630 CE",
+   "labels": [
+    {
+     "text": "Medina",
+     "ll": [
+      39.61,
+      24.47
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       39.61,
+       24.47
+      ],
+      [
+       39.3,
+       23.7
+      ],
+      [
+       39.2,
+       22.6
+      ],
+      [
+       39.83,
+       21.42
+      ]
+     ],
+     "color": "#e8dcc4",
+     "y": 6,
+     "width": 4,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Mecca surrendered almost without a fight. He entered the city with his head lowered in humility, reciting verses of the Quran.",
+   "set": "mecca",
+   "cam": {
+    "shot": "valley_out",
+    "target": [
+     8,
+     2,
+     335
+    ],
+    "dist": 85,
+    "orbit": 0.6
+   },
+   "actors": [
+    {
+     "n": 120,
+     "form": "rows",
+     "cols": 8,
+     "path": [
+      [
+       15,
+       440
+      ],
+      [
+       10,
+       360
+      ],
+      [
+       6,
+       290
+      ]
+     ],
+     "speed": 6,
+     "pose": "walk",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.6,
+     "rowGap": 1.4
+    },
+    {
+     "n": 24,
+     "mount": "camel",
+     "form": "rows",
+     "cols": 4,
+     "path": [
+      [
+       40,
+       450
+      ],
+      [
+       28,
+       370
+      ],
+      [
+       24,
+       300
+      ]
+     ],
+     "speed": 6,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    },
+    {
+     "n": 24,
+     "mount": "horse",
+     "form": "rows",
+     "cols": 4,
+     "path": [
+      [
+       -12,
+       450
+      ],
+      [
+       -10,
+       370
+      ],
+      [
+       -8,
+       300
+      ]
+     ],
+     "speed": 6,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He went to the Kaaba and cleared away the idols, reciting: 'Truth has come, and falsehood has vanished.'",
+   "set": "mecca",
+   "cam": {
+    "shot": "kaaba",
+    "dist": 75,
+    "pitch": 20,
+    "orbit": 1.5
+   },
+   "topple": true,
+   "actors": [
+    {
+     "n": 80,
+     "pos": [
+      0,
+      -45
+     ],
+     "spread": [
+      70,
+      12
+     ],
+     "pose": "stand",
+     "face": [
+      0,
+      0
+     ],
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ],
+   "verse": {
+    "ar": "جَآءَ ٱلْحَقُّ وَزَهَقَ ٱلْبَـٰطِلُ",
+    "en": "“Truth has come, and falsehood has vanished.” — al-Isra 17:81"
+   }
+  },
+  {
+   "text": "Then he turned to the people who had mocked him, tortured his followers, and fought him for years. According to the well-known account, he asked them what they expected — and then said: 'Go. You are free.'",
+   "set": "mecca_free",
+   "cam": {
+    "shot": "plaza",
+    "orbit": 1
+   },
+   "actors": [
+    {
+     "n": 90,
+     "pos": [
+      0,
+      44
+     ],
+     "spread": [
+      60,
+      16
+     ],
+     "pose": [
+      "stand",
+      "mourn",
+      "stand"
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a",
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4",
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "There was no revenge. And Bilal — the former slave once tortured on the burning sand — climbed onto the Kaaba, and called the adhan: the call to prayer.",
+   "set": "mecca_free",
+   "cam": {
+    "shot": "kaaba_low",
+    "orbit": 1.5
+   },
+   "actors": [
+    {
+     "n": 120,
+     "form": "circle",
+     "r": 10,
+     "pos": [
+      0,
+      0
+     ],
+     "orbit": 8,
+     "pose": "walk",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.1
+    }
+   ]
+  },
+  {
+   "text": "In the year 632, the Prophet performed his only Hajj after the Hijrah, with a vast crowd of believers — more than a hundred thousand, according to the traditional accounts.",
+   "set": "arafat",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.6
+   },
+   "chapter": "The Farewell Pilgrimage",
+   "year": "632 CE",
+   "actors": [
+    {
+     "n": 700,
+     "pos": [
+      0,
+      120
+     ],
+     "spread": [
+      520,
+      300
+     ],
+     "pose": [
+      "stand",
+      "dua",
+      "stand"
+     ],
+     "face": [
+      0,
+      -150
+     ],
+     "robe": [
+      "#f7f4ee",
+      "#efebe2"
+     ],
+     "wrap": false
+    }
+   ]
+  },
+  {
+   "text": "During this pilgrimage, in what is remembered as his Farewell Sermon, he said: 'O people, your Lord is One, and your father is one. An Arab has no superiority over a non-Arab, nor a non-Arab over an Arab; a white has no superiority over a black, nor a black over a white — except by piety.'",
+   "set": "arafat",
+   "cam": {
+    "shot": "crowd",
+    "orbit": 0.8
+   },
+   "actors": [
+    {
+     "n": 420,
+     "pos": [
+      0,
+      70
+     ],
+     "spread": [
+      120,
+      90
+     ],
+     "pose": [
+      "stand",
+      "stand",
+      "dua"
+     ],
+     "face": [
+      0,
+      -150
+     ],
+     "robe": [
+      "#f7f4ee",
+      "#efebe2"
+     ],
+     "wrap": false
+    }
+   ]
+  },
+  {
+   "text": "On the plain of Arafat, he told them that their lives and property were sacred, to treat their women well, and to hold fast to the Book of Allah. Then he asked: 'Have I conveyed the message?' They answered: 'Yes!' He raised his finger toward the sky: 'O Allah, bear witness.'",
+   "set": "arafat",
+   "cam": {
+    "shot": "hill",
+    "orbit": 0.5
+   },
+   "actors": [
+    {
+     "n": 600,
+     "pos": [
+      0,
+      40
+     ],
+     "spread": [
+      300,
+      160
+     ],
+     "pose": [
+      "dua",
+      "cheer",
+      "stand"
+     ],
+     "face": [
+      0,
+      -150
+     ],
+     "robe": [
+      "#f7f4ee",
+      "#efebe2"
+     ],
+     "wrap": false
+    }
+   ]
+  },
+  {
+   "text": "That day, a verse was revealed: 'This day I have perfected for you your religion.'",
+   "set": "arafat",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.5
+   },
+   "time": "dusk",
+   "actors": [
+    {
+     "n": 700,
+     "pos": [
+      0,
+      120
+     ],
+     "spread": [
+      520,
+      300
+     ],
+     "pose": [
+      "dua",
+      "stand"
+     ],
+     "face": [
+      0,
+      -150
+     ],
+     "robe": [
+      "#f7f4ee",
+      "#efebe2"
+     ],
+     "wrap": false
+    }
+   ],
+   "verse": {
+    "ar": "ٱلْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ",
+    "en": "“This day I have perfected for you your religion.” — al-Ma'idah 5:3"
+   }
+  },
+  {
+   "text": "A few months later, back in Medina, the Prophet fell ill. On a Monday in the month of Rabi al-Awwal, in the year 632, at the age of sixty-three, Prophet Muhammad, peace be upon him, passed away, in the home of his wife Aisha.",
+   "set": "medina",
+   "cam": {
+    "shot": "night",
+    "orbit": 0.4,
+    "zoom": 0.1
+   },
+   "time": "dusk",
+   "chapter": "His Passing",
+   "year": "632 CE"
+  },
+  {
+   "text": "The city was stunned. Some refused to believe it. Then Abu Bakr stood and said: 'Whoever worshipped Muhammad — Muhammad has died. But whoever worships Allah — Allah is Ever-Living, and never dies.'",
+   "set": "medina",
+   "cam": {
+    "shot": "mosque",
+    "orbit": 0.5
+   },
+   "time": "dusk",
+   "actors": [
+    {
+     "n": 70,
+     "pos": [
+      0,
+      4
+     ],
+     "spread": [
+      30,
+      18
+     ],
+     "pose": [
+      "mourn",
+      "sit",
+      "mourn",
+      "stand"
+     ],
+     "face": 180,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ],
+   "verse": {
+    "ar": "وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ قَدْ خَلَتْ مِن قَبْلِهِ ٱلرُّسُلُ",
+    "en": "“Muhammad is not but a messenger; other messengers have passed on before him.” — Al Imran 3:144"
+   }
+  },
+  {
+   "text": "He left no palace and no fortune. When he died, his armour was pledged to a Jewish man in Medina, for some barley to feed his family. What he left behind was the Quran, and his example.",
+   "set": "medina",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.5
+   },
+   "time": "night"
+  },
+  {
+   "text": "In twenty-three years, he turned feuding tribes into one community, built on faith, justice and mercy. Within a century, his message had spread from Spain to the borders of China.",
+   "set": "map",
+   "cam": {
+    "shot": "wide",
+    "dist": 950,
+    "zoom": -0.04
+   },
+   "time": "dawn",
+   "chapter": "His Legacy"
+  },
+  {
+   "text": "Today, fourteen centuries later, the call to prayer that Bilal once raised over the Kaaba is heard somewhere on Earth at every moment of the day.",
+   "set": "mecca_free",
+   "cam": {
+    "shot": "kaaba",
+    "dist": 80,
+    "pitch": 22,
+    "orbit": 2
+   },
+   "time": "night",
+   "actors": [
+    {
+     "n": 220,
+     "form": "circle",
+     "r": 9,
+     "pos": [
+      0,
+      0
+     ],
+     "orbit": 10,
+     "pose": "walk",
+     "robe": [
+      "#f7f4ee",
+      "#efebe2"
+     ],
+     "wrap": false,
+     "gap": 1.0
+    }
+   ]
+  },
+  {
+   "text": "The Quran sums up his mission in a single line: 'We have not sent you, except as a mercy to the worlds.' Peace and blessings be upon him.",
+   "set": "mecca_free",
+   "cam": {
+    "shot": "aerial",
+    "orbit": 1,
+    "zoom": 0.1
+   },
+   "time": "dawn",
+   "verse": {
+    "ar": "وَمَآ أَرْسَلْنَـٰكَ إِلَّا رَحْمَةً لِّلْعَـٰلَمِينَ",
+    "en": "“And We have not sent you, except as a mercy to the worlds.” — al-Anbiya 21:107"
+   }
+  },
+  {
+   "text": "If this story moved you, share it with someone you love, and subscribe for more stories from Islamic history.",
+   "set": "mecca_free",
+   "cam": {
+    "shot": "wide",
+    "orbit": 1
+   },
+   "time": "dawn",
+   "outro": true
+  }
+ ]
+}

@@ -297,7 +297,7 @@ def vband(a, b, y0, y1, alpha="70", fade=(400, 500)):
 def subs_short(script, work):
     """Hook title (0-3.4 s) + depiction note, word-paced big captions, verse panel at the top, end card."""
     tl = json.load(open(f"{work}/timeline.json")); S = tl["scenes"]; T = tl["duration"]; sh_ = script["short"]
-    L = [HDR_SHORT]
+    L, caps = [HDR_SHORT], []
     L.append(vband(0, 3.6, 250, 620, "60", (0, 500)))
     L.append(ev(3, 0, 3.6, "Kicker", rf"{{\fad(0,500)\pos(540,320)}}{sh_['kicker']}"))
     L.append(ev(3, 0, 3.6, "Hook", rf"{{\fad(0,500)\pos(540,440)\t(0,3600,\fscx104\fscy104)}}{sh_['hook']}"))
@@ -313,12 +313,16 @@ def subs_short(script, work):
             txt, cursor = caption_text(sd["text"], ch, cursor, wrap=22)
             a = ch[0]["s"]; b = (chunks[k + 1][0]["s"] - 0.05) if k + 1 < len(chunks) else min(ch[-1]["e"] + 0.5, sc["end"])
             L.append(ev(4, a, b, "Sub", r"{\fad(80,0)}" + txt))
+            caps.append((a, b, txt.replace("\\N", " ")))
     a = S[-1]["voice_end"] + 0.3
     L.append(vband(a, T, 760, 1120, "55", (400, 0)))
     L.append(ev(3, a, T, "Kicker", r"{\fad(400,0)\pos(540,850)}THE FULL STORY"))
     L.append(ev(3, a + 0.15, T, "Cta", r"{\fad(400,0)\pos(540,960)}" + sh_.get("cta", "Watch the full Seerah\\Non our channel")))
     open(f"{work}/subs.ass", "w").write("\n".join(L) + "\n")
-    print(f"subs: {len(L) - 1} events (short)")
+    f = lambda t: f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{int(t % 60):02d},{int((t % 1) * 1000):03d}"
+    srt = [f"{n}\n{f(a)} --> {f(b)}\n{txt}\n" for n, (a, b, txt) in enumerate(caps, 1)]
+    open(f"{work}/captions.srt", "w").write("\n".join(srt))
+    print(f"subs: {len(L) - 1} events, {len(caps)} captions (short)")
 
 
 # ---------------- render (parallel chunks) ----------------

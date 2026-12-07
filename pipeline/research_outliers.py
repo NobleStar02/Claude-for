@@ -3,7 +3,7 @@
 Finds history Shorts from the last DAYS days whose views are >= MIN_RATIO x their channel's
 median, collects viewer requests from their comments, and reads our own channel's stats.
 Key: env YT_API_KEY. Quota per run ~ len(queries)*100 + ~2 per channel (< 1500 of 10k/day).
-Usage: python3 pipeline/research_outliers.py [--days 30] [--min-ratio 5]
+Usage: python3 pipeline/research_outliers.py [--days 30] [--min-ratio 5] [--query Q ...] [--out F]
 """
 import argparse, json, os, re, ssl, statistics, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -102,12 +102,13 @@ def main():
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--min-ratio", type=float, default=5)
     ap.add_argument("--out", default="research/outliers.json")
+    ap.add_argument("--query", action="append", help="override config research_queries (repeatable)")
     a = ap.parse_args()
     cfg = yaml.safe_load(open("config/channel.yaml"))
     after = (datetime.now(timezone.utc) - timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     found = {}
-    for q in cfg["research_queries"]:
+    for q in a.query or cfg["research_queries"]:
         res = api("search", part="id", q=q, type="video", videoDuration="short", order="viewCount",
                   publishedAfter=after, relevanceLanguage=cfg.get("language", "en"), maxResults=50)
         for it in res.get("items", []):

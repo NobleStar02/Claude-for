@@ -280,7 +280,7 @@ HDR_SHORT = (HDR.replace("PlayResX: 1920", "PlayResX: 1080").replace("PlayResY: 
 Style: Hook,Inter ExtraBold,86,&H00F2F7FF,&H00FFFFFF,&H00101010,&H64000000,0,0,0,0,100,100,1,0,1,3,4,5,70,70,0,1
 Style: Kicker,Inter SemiBold,34,&H0062D2F2,&H00FFFFFF,&H00101010,&H00000000,0,0,0,0,100,100,6,0,1,2,1,5,70,70,0,1
 Style: Note,Inter,30,&H00EEEEEE,&H00FFFFFF,&H00101010,&H00000000,0,-1,0,0,100,100,0.3,0,1,2,1,5,90,90,0,1
-Style: Ar,Amiri,74,&H00B8E6FF,&H00FFFFFF,&H00101010,&H00000000,-1,0,0,0,100,100,0,0,1,3,2,8,70,70,330,1
+Style: Ar,Amiri,118,&H00B8E6FF,&H00FFFFFF,&H00101010,&H00000000,-1,0,0,0,100,100,0,0,1,3,2,8,70,70,330,1
 Style: ArEn,Inter SemiBold,40,&H00F4F4F4,&H00FFFFFF,&H00101010,&H00000000,0,-1,0,0,100,100,0.3,0,1,2.5,1.5,8,80,80,0,1
 Style: Band,Inter,10,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 Style: Cta,Inter ExtraBold,54,&H00F2F7FF,&H00FFFFFF,&H00101010,&H64000000,0,0,0,0,100,100,1,0,1,3,3,5,70,70,0,1
@@ -305,9 +305,9 @@ def subs_short(script, work):
     for sd, sc in zip(script["scenes"], S):
         if sd.get("verse"):
             a, b = max(sc["voice"] + 0.3, 3.7), sc["end"] - 0.2
-            L.append(vband(a, b, 230, 760, "72", (600, 400)))
+            L.append(vband(a, b, 250, 700, "72", (600, 400)))
             L.append(ev(2, a, b, "Ar", r"{\fad(700,400)}" + sd["verse"]["ar"]))
-            L.append(ev(2, a + 0.4, b, "ArEn", r"{\fad(700,400)\pos(540,560)\q0}" + sd["verse"]["en"]))
+            L.append(ev(2, a + 0.4, b, "ArEn", r"{\fad(700,400)\pos(540,520)\q0}" + sd["verse"]["en"]))
         cursor = 0; chunks = sentences(sd["text"], sc["words"], hard=46)
         for k, ch in enumerate(chunks):
             txt, cursor = caption_text(sd["text"], ch, cursor, wrap=22)

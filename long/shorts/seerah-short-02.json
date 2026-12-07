@@ -78,7 +78,9 @@
    "set": "hira",
    "cam": {
     "shot": "summit",
-    "orbit": 0.6
+    "orbit": 0.3,
+    "pitch": 20,
+    "yaw": 70
    },
    "fx": [
     {
@@ -96,7 +98,8 @@
    "verse": {
     "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
     "en": "“Read, in the name of your Lord who created.” — al-Alaq 96:1"
-   }
+   },
+   "cut": true
   },
   {
    "text": "These were the first words of the Quran. His mission had begun.",

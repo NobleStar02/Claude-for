@@ -18,7 +18,7 @@ SHORTS = [
     {"id": "seerah-short-02", "kicker": "610 CE · CAVE OF HIRA", "hook": r"THE NIGHT\NTHE QURAN BEGAN",
      "title": "The Night the Quran Began | Cave of Hira, 610 CE",
      "scenes": [(26, "Nearly forty years old, Muhammad would often withdraw to a small cave called Hira, on a mountain outside Mecca."),
-                (28, None), (29, None),
+                (28, None), (29, None, {"pitch": 20, "yaw": 70, "orbit": 0.3}, True),  # a higher angle: no rock stack silhouetted on the skyline
                 (31, "These were the first words of the Quran. His mission had begun.")]},
     {"id": "seerah-short-03", "kicker": "622 CE · CAVE OF THAWR", "hook": r"A HUNDRED CAMELS\NFOR HIS CAPTURE",
      "title": "Three Nights in the Cave of Thawr | The Hijrah",
@@ -38,6 +38,7 @@ def build(sh):
         sc = {k: v for k, v in copy.deepcopy(SRC["scenes"][i]).items() if k not in DROP}
         if text: sc["text"] = text
         if cam: sc["cam"] = {**sc.get("cam", {}), **cam[0]}
+        if len(cam) > 1: sc["cut"] = True  # hard cut (no glide from the previous shot)
         scenes.append(sc)
     desc = (f"{sh['title']} — from our full 3D Seerah: The Life of Prophet Muhammad ﷺ.\n\n"
             "In keeping with Islamic tradition, the Prophet ﷺ, his family and his companions are never depicted.\n"

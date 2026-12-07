@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Channel art, rendered with Playwright: brand.html?m=avatar (800x800) | ?m=banner (2560x1440) -->
+<style>
+  html, body { margin: 0; background: #000; }
+  body { font-family: 'Inter', sans-serif; }
+  #art { position: relative; overflow: hidden; }
+  svg { display: block; }
+  .title { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font-weight: 800; letter-spacing: .06em;
+           text-shadow: 0 6px 30px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.6); }
+  .sub { position: absolute; left: 0; right: 0; text-align: center; color: #f2d262; font-weight: 700; letter-spacing: .32em;
+         text-shadow: 0 3px 14px rgba(0,0,0,.7); }
+  .rule { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; }
+  .rule i { display: block; height: 3px; width: 260px; background: linear-gradient(90deg, transparent, #f2d262); }
+  .rule i.r { background: linear-gradient(90deg, #f2d262, transparent); }
+  .grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; pointer-events: none; }
+</style></head>
+<body><div id="art"></div>
+<script>
+const m = new URLSearchParams(location.search).get('m') || 'avatar';
+const W = m === 'banner' ? 2560 : 800, H = m === 'banner' ? 1440 : 800;
+const art = document.getElementById('art'); art.style.width = W + 'px'; art.style.height = H + 'px';
+let R = 7; const rnd = () => (R = (R * 16807) % 2147483647) / 2147483647;
+
+// low-poly ridge: faceted polygons between a jagged top line and the bottom
+function ridge(y0, amp, step, c1, c2, seed) {
+  R = seed; const pts = []; for (let x = -step; x <= W + step; x += step) pts.push([x, y0 - amp * (0.35 + 0.65 * rnd())]);
+  let s = `<polygon points="${pts.map((p) => p.join(',')).join(' ')} ${W + step},${H} ${-step},${H}" fill="${c1}"/>`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], mx = (x1 + x2) / 2 + (rnd() - .5) * step * .4, my = Math.max(y1, y2) + amp * (0.3 + rnd() * .3);
+    s += `<polygon points="${x1},${y1} ${x2},${y2} ${mx},${my}" fill="${rnd() < .5 ? c2 : c1}"/>`;
+  }
+  return s;
+}
+function peak(cx, base, w, h, light, dark) { // faceted mountain
+  const px = cx + w * .08, py = base - h, mx = cx - w * .15, my = base - h * .42;
+  return `<polygon points="${cx - w},${base} ${px},${py} ${mx},${my}" fill="${light}"/>
+          <polygon points="${mx},${my} ${px},${py} ${cx + w},${base}" fill="${dark}"/>
+          <polygon points="${cx - w},${base} ${mx},${my} ${cx + w},${base}" fill="${dark}" opacity=".85"/>`;
+}
+function walker(x, y, s, col, staff) { // faceless stick figure in a robe, silhouette
+  return `<g transform="translate(${x},${y}) scale(${s})" fill="${col}" stroke="${col}" stroke-linecap="round">
+    <path d="M-15 0 L15 0 L7 -62 L-7 -62 Z"/><circle cx="0" cy="-76" r="12" stroke="none"/><path d="M-13 -80 A13 13 0 0 1 13 -80 Z" stroke="none"/>
+    <line x1="-5" y1="-56" x2="-20" y2="-26" stroke-width="5"/><line x1="5" y1="-56" x2="20" y2="-30" stroke-width="5"/>
+    <line x1="-6" y1="0" x2="-12" y2="22" stroke-width="5"/><line x1="6" y1="0" x2="13" y2="21" stroke-width="5"/>
+    ${staff ? '<line x1="22" y1="-100" x2="22" y2="22" stroke-width="4"/>' : ''}</g>`;
+}
+function camel(x, y, s, col) {
+  return `<g transform="translate(${x},${y}) scale(${s})" fill="${col}" stroke="${col}" stroke-linecap="round">
+    <ellipse cx="0" cy="-58" rx="44" ry="20"/><ellipse cx="-2" cy="-76" rx="20" ry="16"/>
+    <path d="M36 -62 Q56 -78 58 -102" fill="none" stroke-width="13"/><ellipse cx="66" cy="-104" rx="14" ry="7"/>
+    <line x1="-30" y1="-48" x2="-34" y2="8" stroke-width="9"/><line x1="-18" y1="-46" x2="-14" y2="8" stroke-width="9"/>
+    <line x1="24" y1="-48" x2="20" y2="8" stroke-width="9"/><line x1="34" y1="-48" x2="40" y2="8" stroke-width="9"/>
+    <path d="M-42 -60 Q-54 -40 -50 -24" fill="none" stroke-width="4"/></g>`;
+}
+function star8(cx, cy, r, col) { // Islamic eight-pointed star (two squares)
+  return `<g transform="translate(${cx},${cy})" fill="none" stroke="${col}" stroke-width="${r * .14}">
+    <rect x="${-r * .7}" y="${-r * .7}" width="${r * 1.4}" height="${r * 1.4}"/><rect x="${-r * .7}" y="${-r * .7}" width="${r * 1.4}" height="${r * 1.4}" transform="rotate(45)"/></g>`;
+}
+
+const defs = `<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a3c"/><stop offset=".45" stop-color="#4a3f6b"/>
+    <stop offset=".72" stop-color="#c9786a"/><stop offset="1" stop-color="#f3b07a"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1cf"/><stop offset=".25" stop-color="#ffd08a" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a58"/><stop offset="1" stop-color="#8a5638"/></linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${W / 160}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <mask id="cres"><rect width="${W}" height="${H}" fill="#000"/><circle cx="CX" cy="CY" r="CR" fill="#fff"/><circle cx="DX" cy="DY" r="CR" fill="#000"/></mask>
+</defs>`;
+
+function stars(n, ymax) { R = 99; let s = ''; for (let i = 0; i < n; i++) s += `<circle cx="${rnd() * W}" cy="${rnd() * ymax}" r="${.6 + rnd() * 1.6 * W / 1600}" fill="#fff" opacity="${.25 + rnd() * .6}"/>`; return s; }
+
+let svg;
+if (m === 'avatar') {
+  const c = { CX: 548, CY: 210, CR: 92, DX: 590, DY: 180 };
+  const d2 = defs.replace(/CX|CY|CR|DX|DY/g, (k) => c[k]);
+  svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${d2}
+    <rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(60, 360)}
+    <circle cx="400" cy="560" r="330" fill="url(#sun)" opacity=".85"/>
+    <g filter="url(#glow)"><rect width="${W}" height="${H}" fill="#f6d06a" mask="url(#cres)"/></g>
+    ${star8(548, 210, 0, 'none')}
+    ${peak(250, 610, 300, 300, '#7a4b4a', '#553544')}${peak(560, 610, 330, 420, '#8d5648', '#5e3a44')}
+    ${ridge(640, 70, 90, '#a3643f', '#94593a', 11)}
+    <path d="M0 640 Q400 585 800 630 L800 800 L0 800 Z" fill="url(#sand)"/>
+    <g opacity=".96">${camel(230, 652, 1.35, '#2a1a1f')}${walker(395, 650, 1.35, '#2a1a1f', true)}${walker(505, 652, 1.35, '#2a1a1f', false)}${camel(640, 655, 1.1, '#2a1a1f')}</g>
+    <rect width="${W}" height="${H}" fill="url(#vig)"/>
+  </svg>`;
+} else {
+  const c = { CX: 1880, CY: 300, CR: 120, DX: 1934, DY: 262 };
+  const d2 = defs.replace(/CX|CY|CR|DX|DY/g, (k) => c[k]);
+  let walkers = '';
+  [[260, 1.6, 'c'], [430, 1.7, 'w1'], [530, 1.7, 'w0'], [640, 1.5, 'c'], [1960, 1.5, 'c'], [2110, 1.65, 'w1'], [2210, 1.65, 'w0'], [2330, 1.4, 'c']]
+    .forEach(([x, s, k]) => { walkers += k === 'c' ? camel(x, 1150, s, '#26171c') : walker(x, 1148, s, '#26171c', k === 'w1'); });
+  svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${d2}
+    <rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(260, 560)}
+    <circle cx="1280" cy="930" r="900" fill="url(#sun)" opacity=".8"/>
+    <g filter="url(#glow)"><rect width="${W}" height="${H}" fill="#f6d06a" mask="url(#cres)"/></g>
+    ${peak(420, 980, 520, 380, '#6e4550', '#4e3045')}${peak(980, 980, 600, 520, '#7d4c4c', '#573547')}
+    ${peak(1700, 980, 640, 470, '#7d4c4c', '#573547')}${peak(2250, 980, 520, 360, '#6e4550', '#4e3045')}
+    ${ridge(1040, 120, 140, '#9a5e45', '#8a5240', 21)}
+    <path d="M0 1120 Q700 1050 1280 1110 T2560 1100 L2560 1440 L0 1440 Z" fill="url(#sand)"/>
+    ${walkers}
+    <rect width="${W}" height="${H}" fill="url(#vig)"/>
+  </svg>`;
+  art.insertAdjacentHTML('beforeend', `
+    <div class="title" style="top:575px;font-size:176px">HISTORY IN 3D</div>
+    <div class="rule" style="top:790px"><i></i><svg width="44" height="44" viewBox="-22 -22 44 44">${star8(0, 0, 16, '#f2d262')}</svg><i class="r"></i></div>
+    <div class="sub" style="top:852px;font-size:54px">BATTLES · EMPIRES · ISLAMIC HISTORY</div>`);
+}
+art.insertAdjacentHTML('afterbegin', svg);
+art.insertAdjacentHTML('beforeend', `<svg class="grain" width="${W}" height="${H}"><rect width="100%" height="100%" filter="url(#noise)"/></svg>`);
+document.title = 'ready';
+</script></body></html>

@@ -19,8 +19,10 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
   const port = server.address().port;
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: cfg.width, height: cfg.height } });
+  page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.error('console:', m.text().slice(0, 400)); });
   page.on('pageerror', e => { console.error('page error:', e.message); process.exit(1); });
   await page.goto(`http://localhost:${port}/render/index.html`);
+  if (process.env.NOINK) await page.evaluate(() => { window.NOINK = true; });
   await page.waitForFunction(() => window.ready);
   await page.evaluate(([d, tl, w, h]) => window.init(d, tl, w, h), [data, timeline, cfg.width, cfg.height]);
 

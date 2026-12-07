@@ -28,7 +28,7 @@ def main():
     sh("node", "render/render.cjs", script, f"{work}/timeline.json", f"{work}/video.mp4")
     final = f"out/{sid}.mp4"
     tl = json.load(open(f"{work}/timeline.json"))
-    vf = f"ass={work}/subs.ass"
+    vf = f"eq=saturation=1.12:contrast=1.05,vignette=PI/6,ass={work}/subs.ass"
     for sd, sc in zip(data["scenes"], tl["scenes"]):  # cold open: desaturated + vignette
         if sd.get("flash") is not None:
             en = f"between(t,{sc['start']:.2f},{sc['end']:.2f})"

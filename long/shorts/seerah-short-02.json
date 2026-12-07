@@ -1,0 +1,111 @@
+{
+ "id": "seerah-short-02",
+ "template": "seerah_3d",
+ "setfile": "seerah",
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 24
+ },
+ "voice": {
+  "name": "en-GB-RyanNeural",
+  "rate": "-12%"
+ },
+ "say": {
+  "Jibril": "Jibreel",
+  "Khadijah": "Khadeejah",
+  "Halimah": "Haleemah",
+  "Aminah": "Aaminah",
+  "al-Amin": "al-Ameen",
+  "as-Siddiq": "as-Siddeeq",
+  "an-Nur": "an-Noor",
+  "Madinat": "Madeenat",
+  "Thawr": "Thowr",
+  "Hudaybiyyah": "Hudaybiya",
+  "Hamzah": "Hamza",
+  "Sumayyah": "Sumaya",
+  "Harithah": "Haritha",
+  "Jafar": "Jaafar",
+  "adhan": "adhaan",
+  "Miraj": "Mi'raaj",
+  "Aqabah": "Aqaba"
+ },
+ "short": {
+  "kicker": "610 CE · CAVE OF HIRA",
+  "hook": "THE NIGHT\\NTHE QURAN BEGAN"
+ },
+ "title": "The Night the Quran Began | Cave of Hira, 610 CE #Shorts",
+ "description": "The Night the Quran Began | Cave of Hira, 610 CE — from our full 3D Seerah: The Life of Prophet Muhammad ﷺ.\n\nIn keeping with Islamic tradition, the Prophet ﷺ, his family and his companions are never depicted.\nSources: the Quran; Sahih al-Bukhari and Sahih Muslim; Ibn Ishaq / Ibn Hisham's Sirah; al-Mubarakpuri, The Sealed Nectar.\nNarration: synthetic voice. Background: instrument-free vocal humming.\n\n#Seerah #ProphetMuhammad #IslamicHistory #Islam #Shorts",
+ "tags": [
+  "seerah",
+  "prophet muhammad",
+  "islamic history",
+  "islam",
+  "shorts",
+  "3d animation",
+  "history"
+ ],
+ "scenes": [
+  {
+   "text": "Nearly forty years old, Muhammad would often withdraw to a small cave called Hira, on a mountain outside Mecca.",
+   "set": "hira",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.8
+   }
+  },
+  {
+   "text": "One night in the month of Ramadan, in the year 610, the angel Jibril came to him and said: 'Read!' He replied: 'I am not one who reads.'",
+   "set": "hira",
+   "cam": {
+    "shot": "cave"
+   },
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      -52,
+      46
+     ],
+     "y": 1.6,
+     "size": 9,
+     "from": 0.35
+    }
+   ]
+  },
+  {
+   "text": "Three times the command came. Then the first words of the Quran were revealed: 'Read, in the name of your Lord who created.'",
+   "set": "hira",
+   "cam": {
+    "shot": "summit",
+    "orbit": 0.6
+   },
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      -52,
+      46
+     ],
+     "y": 2,
+     "size": 26,
+     "beam": 5,
+     "from": 0.05
+    }
+   ],
+   "verse": {
+    "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+    "en": "“Read, in the name of your Lord who created.” — al-Alaq 96:1"
+   }
+  },
+  {
+   "text": "These were the first words of the Quran. His mission had begun.",
+   "set": "mecca",
+   "cam": {
+    "shot": "wide",
+    "orbit": 1.2
+   },
+   "time": "dawn"
+  }
+ ]
+}

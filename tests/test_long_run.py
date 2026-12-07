@@ -27,3 +27,19 @@ def test_life_timeline_steps_to_anchor_years():
     years = [e.rsplit("}", 2)[-2].split("{")[0] for e in ev if ",TlYear," in e]
     assert years == ["570", "570", "610"]          # counter follows the anchors, not an interpolation
     assert any("\\move(" in e and ",0,3000)" in e for e in ev)  # 3 s glide to the new year
+
+
+def test_seerah_shorts_are_valid_and_vertical():
+    import glob
+    files = sorted(glob.glob("long/shorts/seerah-short-*.json"))
+    assert len(files) == 4
+    for f in files:
+        s = json.load(open(f)); L.validate(s)
+        assert (s["format"]["w"], s["format"]["h"]) == (1080, 1920) and s["short"]["hook"]
+        assert not any(k in sc for sc in s["scenes"] for k in ("chapter", "title"))  # no long-form cards in a Short
+
+
+def test_short_captions_are_narrow():
+    words = [{"w": w, "s": 0, "e": 0} for w in "In the year 630 the Prophet returned to Mecca with about ten thousand believers".split()]
+    for ch in L.sentences(" ".join(x["w"] for x in words), words, hard=46):
+        assert len(" ".join(x["w"] for x in ch)) <= 60

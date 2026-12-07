@@ -902,7 +902,8 @@ export async function build(THREE, scene, camera, data, timeline, renderer) {
       if (set.type !== 'map') for (let k = 1; k <= 28; k++) { const f = 0.1 + 0.9 * k / 28, h = st.height(tx + (P.x - tx) * f, tz + (P.z - tz) * f) + (f < 0.3 ? 0.5 : 1.2); need = Math.max(need, ty + (h - ty) / f); }
       if (P.y < need) P.y = need; }
     view.tgt.set(c.tgt[0], c.tgt[1], c.tgt[2]);
-    camera.fov = c.fov; camera.updateProjectionMatrix(); camera.lookAt(c.tgt[0], c.tgt[1], c.tgt[2]);
+    // portrait (Shorts): wider vertical FOV so the frame keeps a similar subject width
+    camera.fov = size.y > size.x ? 2 * Math.atan(Math.tan(c.fov * D2R / 2) * 1.6) / D2R : c.fov; camera.updateProjectionMatrix(); camera.lookAt(c.tgt[0], c.tgt[1], c.tgt[2]);
     moon.position.set(camera.position.x + 2600, camera.position.y + 2200, camera.position.z - 4000);
     stars.position.copy(camera.position);
 

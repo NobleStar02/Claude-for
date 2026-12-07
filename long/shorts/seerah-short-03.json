@@ -1,0 +1,173 @@
+{
+ "id": "seerah-short-03",
+ "template": "seerah_3d",
+ "setfile": "seerah",
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 24
+ },
+ "voice": {
+  "name": "en-GB-RyanNeural",
+  "rate": "-12%"
+ },
+ "say": {
+  "Jibril": "Jibreel",
+  "Khadijah": "Khadeejah",
+  "Halimah": "Haleemah",
+  "Aminah": "Aaminah",
+  "al-Amin": "al-Ameen",
+  "as-Siddiq": "as-Siddeeq",
+  "an-Nur": "an-Noor",
+  "Madinat": "Madeenat",
+  "Thawr": "Thowr",
+  "Hudaybiyyah": "Hudaybiya",
+  "Hamzah": "Hamza",
+  "Sumayyah": "Sumaya",
+  "Harithah": "Haritha",
+  "Jafar": "Jaafar",
+  "adhan": "adhaan",
+  "Miraj": "Mi'raaj",
+  "Aqabah": "Aqaba"
+ },
+ "short": {
+  "kicker": "622 CE · CAVE OF THAWR",
+  "hook": "A HUNDRED CAMELS\\NFOR HIS CAPTURE"
+ },
+ "title": "Three Nights in the Cave of Thawr | The Hijrah #Shorts",
+ "description": "Three Nights in the Cave of Thawr | The Hijrah — from our full 3D Seerah: The Life of Prophet Muhammad ﷺ.\n\nIn keeping with Islamic tradition, the Prophet ﷺ, his family and his companions are never depicted.\nSources: the Quran; Sahih al-Bukhari and Sahih Muslim; Ibn Ishaq / Ibn Hisham's Sirah; al-Mubarakpuri, The Sealed Nectar.\nNarration: synthetic voice. Background: instrument-free vocal humming.\n\n#Seerah #ProphetMuhammad #IslamicHistory #Islam #Shorts",
+ "tags": [
+  "seerah",
+  "prophet muhammad",
+  "islamic history",
+  "islam",
+  "shorts",
+  "3d animation",
+  "history"
+ ],
+ "scenes": [
+  {
+   "text": "Quraysh decided to kill the Prophet. Young men from every clan would surround his house and strike together, so that no single clan could be blamed. That night, Ali lay down in the Prophet's bed — and the Prophet left the house unseen.",
+   "set": "mecca",
+   "cam": {
+    "shot": "street_night",
+    "target": [
+     80,
+     2,
+     100
+    ],
+    "dist": 36,
+    "orbit": 1
+   },
+   "time": "night",
+   "props": [
+    {
+     "type": "house",
+     "pos": [
+      80,
+      100
+     ],
+     "size": [
+      9,
+      4.5,
+      8
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "n": 12,
+     "form": "circle",
+     "r": 7.5,
+     "pos": [
+      80,
+      100
+     ],
+     "pose": "stand",
+     "hold": "sword",
+     "face": [
+      80,
+      104
+     ],
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "gap": 3.6
+    }
+   ]
+  },
+  {
+   "text": "With Abu Bakr, he hid for three nights in the Cave of Thawr, south of Mecca. Quraysh offered a reward of a hundred camels for his capture.",
+   "set": "thawr",
+   "cam": {
+    "shot": "wide",
+    "orbit": 0.6
+   }
+  },
+  {
+   "text": "The searchers came right up to the mouth of the cave. Abu Bakr whispered his fear. The Prophet replied: 'Do not grieve. Indeed, Allah is with us.'",
+   "set": "thawr",
+   "cam": {
+    "shot": "cave",
+    "dist": 20,
+    "orbit": 0,
+    "target": [
+     26,
+     1.6,
+     90
+    ],
+    "pitch": 10,
+    "yaw": 20
+   },
+   "actors": [
+    {
+     "n": 5,
+     "form": "line",
+     "path": [
+      [
+       18,
+       91
+      ],
+      [
+       30,
+       92
+      ],
+      [
+       44,
+       91
+      ]
+     ],
+     "speed": 0.8,
+     "gap": 2.4,
+     "pose": "walk",
+     "hold": "staff",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ],
+   "verse": {
+    "ar": "لَا تَحْزَنْ إِنَّ ٱللَّهَ مَعَنَا",
+    "en": "“Do not grieve; indeed Allah is with us.” — at-Tawbah 9:40"
+   }
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 """Long-form (16:9) producer: tts -> subs -> parallel render -> music mix -> compose -> qc.
+A script with "short": {...} is a vertical Short (1080x1920): tight timing and its own overlay layout (subs_short).
 Usage:
   python3 pipeline/long_run.py long/seerah.json all            # full video -> out/<id>.mp4
   python3 pipeline/long_run.py long/seerah.json tts|subs|render|mix|compose|qc
@@ -76,8 +77,10 @@ def tts(script, work):
     t, scenes, parts = 0.0, [], []
     n = len(script["scenes"])
     for i, (sc, (mp3, words)) in enumerate(zip(script["scenes"], res)):
-        lead = OPEN_LEAD if i == 0 else CHAPTER_LEAD if sc.get("chapter") else 0.0
-        tail = TITLE_TAIL if sc.get("title") else END_TAIL if i == n - 1 else GAP
+        if script.get("short"): lead, tail = (0.4 if i == 0 else 0.0), (2.6 if i == n - 1 else 0.6)
+        else:
+            lead = OPEN_LEAD if i == 0 else CHAPTER_LEAD if sc.get("chapter") else 0.0
+            tail = TITLE_TAIL if sc.get("title") else END_TAIL if i == n - 1 else GAP
         d = dur(mp3)
         scenes.append({"start": t, "voice": t + lead, "voice_end": t + lead + d, "end": t + lead + d + tail,
                        "words": [{**w, "s": w["s"] + t + lead, "e": w["e"] + t + lead} for w in words]})
@@ -135,27 +138,27 @@ def band(a, b, y0, y1, alpha="70", fade=(400, 500)):  # translucent dark band ac
     return ev(0, a, b, "Band", rf"{{\fad({fade[0]},{fade[1]})\pos(0,0)\1c&H000000&\1a&H{alpha}&\bord0\shad0\p1}}m 0 {y0} l 1920 {y0} 1920 {y1} 0 {y1}{{\p0}}")
 
 
-def sentences(text, words):
+def sentences(text, words, hard=82):
     """Split a scene's spoken words into caption chunks (sentence or <= 2 lines of ~44 chars)."""
     marks, out, cur = punct_marks(text, words), [], []
     for w, m in zip(words, marks):
         cur.append(w)
         n = len(" ".join(x["w"] for x in cur))
-        if (m and n > 22) or n > 82:
+        if (m and n > 22) or n > hard:
             out.append(cur); cur = []
     if cur:
-        if out and len(" ".join(x["w"] for x in cur)) < 18 and len(" ".join(x["w"] for x in out[-1] + cur)) < 96: out[-1] += cur
+        if out and len(" ".join(x["w"] for x in cur)) < 18 and len(" ".join(x["w"] for x in out[-1] + cur)) < hard + 14: out[-1] += cur
         else: out.append(cur)
     return out
 
 
-def caption_text(text, chunk, cursor):
+def caption_text(text, chunk, cursor, wrap=44):
     """Use the script's own spelling/punctuation for the words of a chunk (TTS boundaries drop punctuation)."""
     toks = text.split()
     k0 = cursor
     for _ in chunk: cursor = min(cursor + 1, len(toks))
     s = " ".join(toks[k0:cursor]).strip()
-    if len(s) > 44:  # balance into two lines
+    if len(s) > wrap:  # balance into two lines
         mid = len(s) // 2; cut = min((i for i, ch in enumerate(s) if ch == " "), key=lambda i: abs(i - mid))
         s = s[:cut] + r"\N" + s[cut + 1:]
     return s, cursor
@@ -216,6 +219,7 @@ def life_timeline(script, S):
 
 
 def subs(script, work):
+    if script.get("short"): return subs_short(script, work)
     tl = json.load(open(f"{work}/timeline.json")); S = tl["scenes"]; T = tl["duration"]
     L = [HDR]
     # opening note + title card
@@ -269,6 +273,54 @@ def subs(script, work):
     print(f"subs: {len(L) - 1} events, {n} captions, {len(chapters)} chapters")
 
 
+# ---------------- vertical Short overlays (1080x1920) ----------------
+# YouTube's Shorts UI covers ~the bottom 420 px and a right column of buttons: keep text in y 180..1480, x 70..930.
+HDR_SHORT = (HDR.replace("PlayResX: 1920", "PlayResX: 1080").replace("PlayResY: 1080", "PlayResY: 1920")
+             .split("Style: Sub,")[0] + """Style: Sub,Inter ExtraBold,62,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,0.5,0,1,4.5,2,2,80,140,640,1
+Style: Hook,Inter ExtraBold,86,&H00F2F7FF,&H00FFFFFF,&H00101010,&H64000000,0,0,0,0,100,100,1,0,1,3,4,5,70,70,0,1
+Style: Kicker,Inter SemiBold,34,&H0062D2F2,&H00FFFFFF,&H00101010,&H00000000,0,0,0,0,100,100,6,0,1,2,1,5,70,70,0,1
+Style: Note,Inter,30,&H00EEEEEE,&H00FFFFFF,&H00101010,&H00000000,0,-1,0,0,100,100,0.3,0,1,2,1,5,90,90,0,1
+Style: Ar,Amiri,74,&H00B8E6FF,&H00FFFFFF,&H00101010,&H00000000,-1,0,0,0,100,100,0,0,1,3,2,8,70,70,330,1
+Style: ArEn,Inter SemiBold,40,&H00F4F4F4,&H00FFFFFF,&H00101010,&H00000000,0,-1,0,0,100,100,0.3,0,1,2.5,1.5,8,80,80,0,1
+Style: Band,Inter,10,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Cta,Inter ExtraBold,54,&H00F2F7FF,&H00FFFFFF,&H00101010,&H64000000,0,0,0,0,100,100,1,0,1,3,3,5,70,70,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+""")
+
+
+def vband(a, b, y0, y1, alpha="70", fade=(400, 500)):
+    return ev(0, a, b, "Band", rf"{{\fad({fade[0]},{fade[1]})\pos(0,0)\1c&H000000&\1a&H{alpha}&\bord0\shad0\blur6\p1}}m 0 {y0} l 1080 {y0} 1080 {y1} 0 {y1}{{\p0}}")
+
+
+def subs_short(script, work):
+    """Hook title (0-3.4 s) + depiction note, word-paced big captions, verse panel at the top, end card."""
+    tl = json.load(open(f"{work}/timeline.json")); S = tl["scenes"]; T = tl["duration"]; sh_ = script["short"]
+    L = [HDR_SHORT]
+    L.append(vband(0, 3.6, 250, 620, "60", (0, 500)))
+    L.append(ev(3, 0, 3.6, "Kicker", rf"{{\fad(0,500)\pos(540,320)}}{sh_['kicker']}"))
+    L.append(ev(3, 0, 3.6, "Hook", rf"{{\fad(0,500)\pos(540,440)\t(0,3600,\fscx104\fscy104)}}{sh_['hook']}"))
+    L.append(ev(3, 0.3, 3.6, "Note", rf"{{\fad(300,500)\pos(540,570)}}The Prophet " + PBUH.replace("fs78", "fs40") + " and his companions are not depicted."))
+    for sd, sc in zip(script["scenes"], S):
+        if sd.get("verse"):
+            a, b = max(sc["voice"] + 0.3, 3.7), sc["end"] - 0.2
+            L.append(vband(a, b, 230, 760, "72", (600, 400)))
+            L.append(ev(2, a, b, "Ar", r"{\fad(700,400)}" + sd["verse"]["ar"]))
+            L.append(ev(2, a + 0.4, b, "ArEn", r"{\fad(700,400)\pos(540,560)\q0}" + sd["verse"]["en"]))
+        cursor = 0; chunks = sentences(sd["text"], sc["words"], hard=46)
+        for k, ch in enumerate(chunks):
+            txt, cursor = caption_text(sd["text"], ch, cursor, wrap=22)
+            a = ch[0]["s"]; b = (chunks[k + 1][0]["s"] - 0.05) if k + 1 < len(chunks) else min(ch[-1]["e"] + 0.5, sc["end"])
+            L.append(ev(4, a, b, "Sub", r"{\fad(80,0)}" + txt))
+    a = S[-1]["voice_end"] + 0.3
+    L.append(vband(a, T, 760, 1120, "55", (400, 0)))
+    L.append(ev(3, a, T, "Kicker", r"{\fad(400,0)\pos(540,850)}THE FULL STORY"))
+    L.append(ev(3, a + 0.15, T, "Cta", r"{\fad(400,0)\pos(540,960)}" + sh_.get("cta", "Watch the full Seerah\\Non our channel")))
+    open(f"{work}/subs.ass", "w").write("\n".join(L) + "\n")
+    print(f"subs: {len(L) - 1} events (short)")
+
+
 # ---------------- render (parallel chunks) ----------------
 def render(script_path, script, work):
     tl = json.load(open(f"{work}/timeline.json")); fps = script["format"]["fps"]
@@ -295,12 +347,14 @@ def preview(script_path, script, work, frac=0.55):
     sh("node", "render/render.cjs", script_path, f"{work}/timeline.json", f"{work}/preview/p", "--preview", times)
     files = [f"{work}/preview/p_{float(t):g}.jpg" for t in times.split(",")]
     tag = "sel_" if os.environ.get("SCENES") else "sheet_"
+    tw, th = (640, 360) if script["format"]["w"] > script["format"]["h"] else (360, 640)
     for b in range(0, len(files), 12):  # 4x3 contact sheets with scene numbers
         grp = files[b:b + 12]; ins = []
         for j, f in enumerate(grp): ins += ["-i", f]
-        flt = "".join(f"[{j}]scale=640:360,drawtext=text='{idx[b + j]}':x=12:y=10:fontsize=34:fontcolor=white:box=1:boxcolor=black@0.6[v{j}];" for j in range(len(grp)))
-        lay = "|".join(f"{(j % 4) * 640}_{(j // 4) * 360}" for j in range(len(grp)))
-        flt += "".join(f"[v{j}]" for j in range(len(grp))) + f"xstack=inputs={len(grp)}:layout={lay}:fill=black"
+        flt = "".join(f"[{j}]scale={tw}:{th},drawtext=text='{idx[b + j]}':x=12:y=10:fontsize=34:fontcolor=white:box=1:boxcolor=black@0.6[v{j}];" for j in range(len(grp)))
+        lay = "|".join(f"{(j % 4) * tw}_{(j // 4) * th}" for j in range(len(grp)))
+        if len(grp) > 1: flt += "".join(f"[v{j}]" for j in range(len(grp))) + f"xstack=inputs={len(grp)}:layout={lay}:fill=black"
+        else: flt = flt[:-len("[v0];")]
         sh("ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", flt, f"{work}/preview/{tag}{b // 12:02d}.jpg")
 
 
@@ -336,8 +390,8 @@ def compose(script, work):
        "-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("LONG_CRF", "21"), "-pix_fmt", "yuv420p", "-g", "48",
        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out)
     tl = json.load(open(f"{work}/timeline.json"))
-    chapters = open(f"{work}/chapters.txt").read()
-    meta = {"title": script["title"], "description": script["description"] + "\n\nChapters:\n" + chapters, "tags": script["tags"]}
+    chapters = "" if script.get("short") else "\n\nChapters:\n" + open(f"{work}/chapters.txt").read()
+    meta = {"title": script["title"], "description": script["description"] + chapters, "tags": script["tags"]}
     json.dump(meta, open(f"out/{script['id']}.meta.json", "w"), indent=1, ensure_ascii=False)
     shutil.copy(f"{work}/captions.srt", f"out/{script['id']}.en.srt")
     print("DONE", out, f"{tl['duration'] / 60:.1f} min")
@@ -351,9 +405,10 @@ def qc(script):
     if not v or (v[0]["width"], v[0]["height"]) != (script["format"]["w"], script["format"]["h"]): errs.append("bad resolution")
     if not a: errs.append("no audio")
     bd = subprocess.run(["ffmpeg", "-i", path, "-vf", "blackdetect=d=2.5:pix_th=0.05", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
+    if script.get("short") and float(info["format"]["duration"]) > 60: errs.append("Short longer than 60 s")
     if "black_start" in bd: errs.append("black segment > 2.5s: " + re.findall(r"black_start:\S+", bd)[0])
     if errs: sys.exit("QC FAILED: " + ", ".join(errs))
-    print(f"qc: ok ({float(info['format']['duration']) / 60:.1f} min, {os.path.getsize(path) / 1e6:.0f} MB)")
+    print(f"qc: ok ({float(info['format']['duration']):.1f} s, {os.path.getsize(path) / 1e6:.0f} MB)")
 
 
 def main():

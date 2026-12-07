@@ -19,6 +19,15 @@
 ## Skill'ler
 Repoda `.claude/skills` altında 9 skill var: caveman, caveman-commit, caveman-review, rea-video, lean-build, investigate-first, verify-and-stop, surgical-patch, systematic-debugging. Diğerleri bağlamı şişirdiği için silindi; gerekirse git geçmişinden geri alınabilir.
 
+## Uzun video: Siyer (16:9, 1080p)
+- Üretim: `python3 long/build_seerah.py` → `long/seerah.json`; `LONG_JOBS=4 python3 pipeline/long_run.py long/seerah.json all`.
+- Adımlar tek tek çalışır: tts, subs, preview (`SCENES=9,12` ile alt küme), render, mix, compose, qc.
+- Çıktılar: `out/seerah-01.mp4`, `.meta.json` (başlık, açıklama, bölümler), `.en.srt`.
+- Görsel motor `render/templates/seerah_3d.js`, setler `render/sets/seerah.json`.
+- Kural: Peygamber ﷺ, ailesi ve sahabe asla çizilmez; yalnızca yüzsüz, isimsiz figürler var; kadın figürü yok.
+- Ses: en-GB-RyanNeural -12%. Telaffuz düzeltmeleri `say` eşlemesinde (yalnızca TTS'e gider).
+- Müzik: enstrümansız sentetik mırıltı, konuşmanın ~15 dB altında, çıkış -14 LUFS.
+
 ## Açık işler (sırayla)
 1. ✅ (2026-12-07) `research_outliers.py` çalıştı: 302 Short tarandı, 25 tanesi ≥5x. `research/outliers.json` commit'lendi.
    - Öne çıkanlar: savaş anekdotları ("They Shot the USS Wisconsin", "He Put Snow in His Mouth…" 8.1M), "Why X failed/feared" kalıbı, İslam tarihi (Halid bin Velid, Fedek, Tüster) ve harita animasyonu.

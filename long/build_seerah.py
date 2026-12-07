@@ -417,7 +417,11 @@ script = {
             "Harithah": "Haritha", "Jafar": "Jaafar", "adhan": "adhaan", "Miraj": "Mi'raaj", "Aqabah": "Aqaba"},
     "title": "The Life of Prophet Muhammad ﷺ | Full Story in 3D (Seerah)",
     "description": "The life of Prophet Muhammad, peace be upon him — from the Year of the Elephant to the Farewell Pilgrimage — told with 3D scenes and maps. "
-                   "In keeping with Islamic tradition, the Prophet ﷺ, his family and his companions are never depicted.",
+                   "In keeping with Islamic tradition, the Prophet ﷺ, his family and his companions are never depicted.\n\n"
+                   "Sources: the Quran; Sahih al-Bukhari and Sahih Muslim; Ibn Ishaq / Ibn Hisham's Sirah; "
+                   "Safi-ur-Rahman al-Mubarakpuri, The Sealed Nectar. Where a detail comes only from the traditional "
+                   "accounts, the narration says so.\n"
+                   "Narration: synthetic voice. Background: instrument-free vocal humming.",
     "tags": ["seerah", "prophet muhammad", "islamic history", "life of the prophet", "hijrah", "battle of badr", "battle of uhud", "mecca", "medina", "islam"],
     "scenes": scenes,
 }

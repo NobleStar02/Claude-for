@@ -16,6 +16,7 @@ if os.environ.get("HTTPS_PROXY") and os.path.exists("/root/.ccr/ca-bundle.crt"):
 
 GAP, CHAPTER_LEAD, OPEN_LEAD, TITLE_TAIL, END_TAIL = 0.9, 2.8, 6.0, 4.2, 3.0
 JOBS = int(os.environ.get("LONG_JOBS", "4"))
+MUSIC_VOL = 0.18  # ambient bed ~13 LU under the narration
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -251,12 +252,23 @@ def mix(work):
     if not os.path.exists(hum):
         sh("python3", os.path.join(ROOT, "pipeline/ambient_music.py"), hum)
     T = json.load(open(f"{work}/timeline.json"))["duration"]
-    flt = (f"[1:a]atrim=0:{T:.2f},volume=0.30,afade=t=in:d=4,afade=t=out:st={T - 7:.2f}:d=7[m];"
+    flt = (f"[1:a]atrim=0:{T:.2f},volume={MUSIC_VOL},afade=t=in:d=4,afade=t=out:st={T - 7:.2f}:d=7[m];"
            f"[0:a]aformat=channel_layouts=stereo,asplit[v][sc];"
            f"[m][sc]sidechaincompress=threshold=0.02:ratio=3:attack=250:release=1500[md];"
-           f"[v][md]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+           f"[v][md]amix=inputs=2:normalize=0[out]")
+    pre = f"{work}/premix.wav"
     sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{work}/voice.wav", "-stream_loop", "-1", "-i", hum,
-       "-filter_complex", flt, "-map", "[out]", "-ar", "48000", "-t", f"{T:.2f}", f"{work}/mix.wav")
+       "-filter_complex", flt, "-map", "[out]", "-ar", "48000", "-t", f"{T:.2f}", pre)
+    # linear gain to -14 LUFS (dynamic loudnorm would lift the music-only gaps above the speech), then a peak limiter
+    lufs = integrated_lufs(pre)
+    sh("ffmpeg", "-y", "-loglevel", "error", "-i", pre, "-af", f"volume={-14 - lufs:.2f}dB,alimiter=limit=0.84:level=false",
+       "-ar", "48000", f"{work}/mix.wav")
+    os.remove(pre)
+
+
+def integrated_lufs(path):
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", out)[-1])
 
 
 def compose(script, work):

@@ -1,5 +1,28 @@
 {
  "id": "seerah-01",
+ "timeline": {
+  "from": 570,
+  "to": 632,
+  "end_scene": 92,
+  "marks": [
+   [
+    570,
+    "570 · BIRTH"
+   ],
+   [
+    610,
+    "610 · REVELATION"
+   ],
+   [
+    622,
+    "622 · HIJRAH"
+   ],
+   [
+    632,
+    "632"
+   ]
+  ]
+ },
  "template": "seerah_3d",
  "setfile": "seerah",
  "format": {
@@ -428,7 +451,8 @@
      "width": 4,
      "dur": 0.8
     }
-   ]
+   ],
+   "ty": 570
   },
   {
    "text": "The Meccans could not fight such an army. They withdrew into the mountains. Their leader, Abdul Muttalib, said: 'The House has a Lord who will protect it.'",
@@ -689,7 +713,8 @@
      "from": 0.25,
      "alpha": 0.9
     }
-   ]
+   ],
+   "ty": 570
   },
   {
    "text": "His father, Abdullah, had died a few months before he was born.",
@@ -744,7 +769,8 @@
      ],
      "face": 60
     }
-   ]
+   ],
+   "ty": 571
   },
   {
    "text": "When he was six, his mother, Aminah, fell ill and died on the road home from a visit to Yathrib. Two years later, his loving grandfather died too.",
@@ -774,7 +800,8 @@
      "speed": 1.2,
      "gap": 3.5
     }
-   ]
+   ],
+   "ty": 576
   },
   {
    "text": "The orphan boy was taken in by his uncle, Abu Talib — a respected man, but not a wealthy one — who loved him like his own son.",
@@ -816,7 +843,8 @@
      ],
      "gap": 3
     }
-   ]
+   ],
+   "ty": 578
   },
   {
    "text": "As a boy, he herded sheep on the hills around Mecca for a small wage. Later he would say that every prophet sent by Allah had been a shepherd.",
@@ -839,7 +867,8 @@
       22
      ]
     }
-   ]
+   ],
+   "ty": 580
   },
   {
    "text": "He grew into a young man known for one quality above all: honesty. The people of Mecca called him al-Amin — the Trustworthy — and left their valuables in his care.",
@@ -897,7 +926,8 @@
      ],
      "face": 40
     }
-   ]
+   ],
+   "ty": 590
   },
   {
    "text": "A wealthy and respected merchant, Khadijah, hired him to take her trade caravan north to Syria.",
@@ -964,7 +994,8 @@
      "y": 6,
      "width": 4
     }
-   ]
+   ],
+   "ty": 595
   },
   {
    "text": "He returned with great profit — and her servant, who travelled with him, told her about his honesty and character on the journey.",
@@ -1172,7 +1203,8 @@
       "#d9c7a5"
      ]
     }
-   ]
+   ],
+   "ty": 605
   },
   {
    "text": "They agreed that the next man to enter the sanctuary would decide. It was al-Amin. He placed the stone on a cloak, asked a leader from each clan to hold its edge, and together they lifted it. Then he set it in place with his own hands.",
@@ -1298,7 +1330,8 @@
     "orbit": 0.8
    },
    "chapter": "The Cave of Hira",
-   "year": "610 CE"
+   "year": "610 CE",
+   "ty": 610
   },
   {
    "text": "There he would spend days and nights in reflection and worship, far from the idols and the noise of the city below.",
@@ -1456,7 +1489,8 @@
      "color": "#ffc46b",
      "alpha": 0.8
     }
-   ]
+   ],
+   "ty": 613
   },
   {
    "text": "Then came the command to call openly. He climbed the hill of Safa and called out to the clans of Quraysh: 'If I told you that an army was behind this hill, about to attack you, would you believe me?' They said: 'Yes. We have never known you to lie.'",
@@ -1600,7 +1634,8 @@
       "#e8dcc4"
      ]
     }
-   ]
+   ],
+   "ty": 614
   },
   {
    "text": "Bilal, an enslaved man of Abyssinian descent, was laid on the burning sand under the midday sun, with a heavy rock on his chest. He would only repeat: 'Ahad, Ahad' — One, One.",
@@ -1702,7 +1737,8 @@
      "y": 6,
      "width": 4
     }
-   ]
+   ],
+   "ty": 615
   },
   {
    "text": "Small groups of men and women slipped away and crossed the sea. Quraysh sent envoys after them, with gifts for the king, to demand their return.",
@@ -1787,7 +1823,8 @@
       "#d9c7a5"
      ]
     }
-   ]
+   ],
+   "ty": 616
   },
   {
    "text": "Soon after the boycott ended, the Prophet lost his uncle Abu Talib, his protector — and then his beloved wife, Khadijah. That year became known as the Year of Sorrow.",
@@ -1797,7 +1834,8 @@
     "orbit": 0.6,
     "zoom": 0.08
    },
-   "time": "dusk"
+   "time": "dusk",
+   "ty": 619
   },
   {
    "text": "Seeking new support, he walked to the town of Taif, in the mountains east of Mecca, to invite its people to Islam.",
@@ -1893,7 +1931,8 @@
    "verse": {
     "ar": "سُبْحَـٰنَ ٱلَّذِىٓ أَسْرَىٰ بِعَبْدِهِۦ لَيْلًا مِّنَ ٱلْمَسْجِدِ ٱلْحَرَامِ إِلَى ٱلْمَسْجِدِ ٱلْأَقْصَا",
     "en": "“Exalted is He who took His servant by night from al-Masjid al-Haram to al-Masjid al-Aqsa.” — al-Isra 17:1"
-   }
+   },
+   "ty": 621
   },
   {
    "text": "In a single night, the Prophet was taken from Mecca to Jerusalem, where he led the earlier prophets in prayer.",
@@ -2076,7 +2115,8 @@
      ],
      "gap": 1.3
     }
-   ]
+   ],
+   "ty": 622
   },
   {
    "text": "Quietly, in small groups, the Muslims of Mecca began to leave their homes, and set off for Yathrib.",
@@ -2560,7 +2600,8 @@
    "cam": {
     "shot": "wide",
     "orbit": 0.8
-   }
+   },
+   "ty": 623
   },
   {
    "text": "In the year 624, near the wells of Badr, about three hundred and thirteen Muslims faced a Meccan army of around one thousand.",
@@ -2645,7 +2686,8 @@
      "width": 3,
      "dur": 0.6
     }
-   ]
+   ],
+   "ty": 624
   },
   {
    "text": "The night before the battle, rain fell. It refreshed the believers and made the sand firm beneath their feet. The Prophet spent the night in prayer.",
@@ -2965,7 +3007,8 @@
       "#e8dcc4"
      ]
     }
-   ]
+   ],
+   "ty": 625
   },
   {
    "text": "The Prophet placed fifty archers on a small hill, with one firm order: 'Do not leave your position — even if you see us winning, or being killed.'",
@@ -3307,7 +3350,8 @@
      "width": 3,
      "dur": 0.7
     }
-   ]
+   ],
+   "ty": 627
   },
   {
    "text": "On the advice of Salman the Persian, the Muslims did something the Arabs had never seen: they dug a deep trench across the open northern side of the city. The Prophet dug alongside them, through cold and hunger.",
@@ -3615,7 +3659,8 @@
       30
      ]
     }
-   ]
+   ],
+   "ty": 628
   },
   {
    "text": "Under a tree, his companions pledged to stand by him. Then a treaty was agreed: ten years of peace — and the Muslims would go home this year, and return for the Umrah the next.",
@@ -3758,7 +3803,8 @@
      "width": 4,
      "dur": 0.8
     }
-   ]
+   ],
+   "ty": 630
   },
   {
    "text": "Mecca surrendered almost without a fight. He entered the city with his head lowered in humility, reciting verses of the Quran.",
@@ -4037,7 +4083,8 @@
      ],
      "wrap": false
     }
-   ]
+   ],
+   "ty": 632
   },
   {
    "text": "During this pilgrimage, in what is remembered as his Farewell Sermon, he said: 'O people, your Lord is One, and your father is one. An Arab has no superiority over a non-Arab, nor a non-Arab over an Arab; a white has no superiority over a black, nor a black over a white — except by piety.'",
@@ -4158,7 +4205,8 @@
    },
    "time": "dusk",
    "chapter": "His Passing",
-   "year": "632 CE"
+   "year": "632 CE",
+   "ty": 632
   },
   {
    "text": "The city was stunned. Some refused to believe it. Then Abu Bakr stood and said: 'Whoever worshipped Muhammad — Muhammad has died. But whoever worships Allah — Allah is Ever-Living, and never dies.'",

@@ -404,8 +404,18 @@ scenes = [
       "mecca_free", "wide", "dawn", {"orbit": 1}, outro=True),
 ]
 
+# On-screen life timeline: year at the start of these scenes (linear in between). Shown from the first
+# anchor until the "His Legacy" chapter.
+TIMELINE_YEARS = {10: 570, 14: 570, 16: 571, 17: 576, 18: 578, 19: 580, 20: 590, 21: 595, 24: 605, 26: 610,
+                  32: 613, 35: 614, 38: 615, 42: 616, 43: 619, 48: 621, 52: 622, 63: 623, 64: 624, 68: 625,
+                  73: 627, 77: 628, 80: 630, 85: 632, 89: 632}
+for i, y in TIMELINE_YEARS.items(): scenes[i]["ty"] = y
+END_AT = next(i for i, sc in enumerate(scenes) if sc.get("chapter") == "His Legacy")
+
 script = {
     "id": "seerah-01",
+    "timeline": {"from": 570, "to": 632, "end_scene": END_AT,
+                 "marks": [[570, "570 · BIRTH"], [610, "610 · REVELATION"], [622, "622 · HIJRAH"], [632, "632"]]},
     "template": "seerah_3d",
     "setfile": "seerah",
     "format": {"w": 1920, "h": 1080, "fps": 24},

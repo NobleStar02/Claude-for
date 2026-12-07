@@ -107,12 +107,14 @@ Style: Sub,Inter SemiBold,50,&H00FFFFFF,&H00FFFFFF,&H00141414,&H96000000,0,0,0,0
 Style: ChapNo,Inter SemiBold,34,&H0060C8E8,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,9,0,1,0,0,5,100,100,0,1
 Style: ChapTitle,Inter ExtraBold,92,&H00F2F7FF,&H00FFFFFF,&H00101010,&H64000000,0,0,0,0,100,100,1,0,1,2,3,5,100,100,0,1
 Style: ChapYear,Inter SemiBold,40,&H00D0E4F0,&H00FFFFFF,&H00101010,&H00000000,0,0,0,0,100,100,4,0,1,1.5,1,5,100,100,0,1
-Style: Badge,Inter SemiBold,28,&H00E8F0F4,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,3,0,3,10,0,7,48,48,40,1
-Style: Ar,Amiri,78,&H00B8E6FF,&H00FFFFFF,&H00101010,&H00000000,-1,0,0,0,100,100,0,0,1,2.5,2,8,160,160,70,1
-Style: ArEn,Inter,36,&H00F4F4F4,&H00FFFFFF,&H00101010,&H00000000,0,-1,0,0,100,100,0.3,0,1,2,1.5,8,200,200,190,1
+Style: Badge,Inter SemiBold,28,&H00E8F0F4,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,3,0,3,10,0,7,48,48,92,1
+Style: Ar,Amiri,78,&H00B8E6FF,&H00FFFFFF,&H00101010,&H00000000,-1,0,0,0,100,100,0,0,1,2.5,2,8,160,160,118,1
+Style: ArEn,Inter,36,&H00F4F4F4,&H00FFFFFF,&H00101010,&H00000000,0,-1,0,0,100,100,0.3,0,1,2,1.5,8,200,200,238,1
 Style: Band,Inter,10,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 Style: Title,Inter ExtraBold,120,&H00F2F7FF,&H00FFFFFF,&H00101010,&H64000000,0,0,0,0,100,100,6,0,1,2,4,5,100,100,0,1
 Style: Sub2,Inter SemiBold,44,&H00D9ECF6,&H00FFFFFF,&H00101010,&H00000000,0,0,0,0,100,100,2,0,1,1.5,1.5,5,100,100,0,1
+Style: TlYear,Inter ExtraBold,30,&H0062D2F2,&H00FFFFFF,&H00101010,&H00000000,0,0,0,0,100,100,1,0,1,2,1,4,0,0,0,1
+Style: TlMark,Inter SemiBold,19,&H00E0E8EC,&H00FFFFFF,&H00101010,&H00000000,0,0,0,0,100,100,2,0,1,1.5,0,8,0,0,0,1
 Style: Note,Inter,38,&H00EEEEEE,&H00FFFFFF,&H00101010,&H00000000,0,-1,0,0,100,100,0.5,0,1,1.5,1,5,300,300,0,1
 
 [Events]
@@ -159,6 +161,60 @@ def caption_text(text, chunk, cursor):
     return s, cursor
 
 
+TL_X0, TL_X1, TL_Y = 206, 1862, 30
+def circle(r):  # ASS drawing of a circle inside the box (0,0)-(2r,2r)
+    k = r * 0.552; c = lambda v: f"{v:.1f}"
+    return (f"m {c(r)} 0 b {c(r + k)} 0 {c(2 * r)} {c(r - k)} {c(2 * r)} {c(r)} b {c(2 * r)} {c(r + k)} {c(r + k)} {c(2 * r)} {c(r)} {c(2 * r)} "
+            f"b {c(r - k)} {c(2 * r)} 0 {c(r + k)} 0 {c(r)} b 0 {c(r - k)} {c(r - k)} 0 {c(r)} 0")
+
+
+def life_timeline(script, S):
+    """Top strip: a dated track of the Prophet's life with chapter ticks, a gold progress fill and a moving dot."""
+    cfg = script.get("timeline")
+    if not cfg: return []
+    y0, y1, end_i = cfg["from"], cfg["to"], cfg.get("end_scene", len(S))
+    X = lambda yr: TL_X0 + (yr - y0) / (y1 - y0) * (TL_X1 - TL_X0)
+    anc = [(S[i]["start"], sd["ty"]) for i, sd in enumerate(script["scenes"]) if "ty" in sd and i < end_i]
+    if not anc: return []
+    a, b = anc[0][0] + 0.6, S[end_i - 1]["end"] if end_i <= len(S) else S[-1]["end"]
+    anc.append((b, anc[-1][1]))
+    ev_ = []
+    ev_.append(band(a, b, 0, 66, "86", (800, 800)))
+    ev_.append(ev(5, a, b, "Band", rf"{{\fad(800,800)\pos(0,0)\1c&HFFFFFF&\1a&HA0&\bord0\shad0\p1}}m {TL_X0} {TL_Y - 2} l {TL_X1} {TL_Y - 2} {TL_X1} {TL_Y + 2} {TL_X0} {TL_Y + 2}{{\p0}}"))
+    ticks = sorted({sd["ty"] for sd in script["scenes"] if "ty" in sd and sd.get("chapter")} | {m[0] for m in cfg.get("marks", [])})
+    for yr in ticks:
+        x = X(yr); major = any(m[0] == yr for m in cfg.get("marks", []))
+        h = 9 if major else 6
+        ev_.append(ev(6, a, b, "Band", rf"{{\fad(800,800)\pos(0,0)\1c&HFFFFFF&\1a&H{'30' if major else '80'}&\bord0\shad0\p1}}m {x - 1:.1f} {TL_Y - h} l {x + 1:.1f} {TL_Y - h} {x + 1:.1f} {TL_Y + h} {x - 1:.1f} {TL_Y + h}{{\p0}}"))
+    for yr, label in cfg.get("marks", []):
+        x = min(max(X(yr), TL_X0 + 40), TL_X1 - 30)
+        ev_.append(ev(6, a, b, "TlMark", rf"{{\fad(800,800)\pos({x:.0f},{TL_Y + 12})}}{label}"))
+    # progress fill + dot: at each anchor the dot glides (TR s) to that year, then holds -> matches the chapter badge
+    TR, segs, prev = 3.0, [], anc[0][1]
+    for k in range(len(anc) - 1):
+        ta, yk = anc[k]; tb = anc[k + 1][0]; ta = max(ta, a)
+        if tb <= ta: prev = yk; continue
+        tm = min(ta + TR, tb) if yk != prev else ta
+        if tm > ta: segs.append((ta, tm, prev, yk))
+        if tb > tm: segs.append((tm, tb, yk, yk))
+        prev = yk
+    for j, (t0, t1, ya, yb) in enumerate(segs):
+        fad = r"\fad(800,0)" if j == 0 else r"\fad(0,800)" if j == len(segs) - 1 else ""
+        d = int((t1 - t0) * 1000); wa, wb = max(X(ya) - TL_X0, 0.01), max(X(yb) - TL_X0, 0.01)
+        grow = rf"\t(0,{d},\fscx{wb * 100:.0f})" if yb != ya else ""
+        ev_.append(ev(7, t0, t1, "Band", rf"{{{fad}\an7\pos({TL_X0},{TL_Y - 2})\1c&H62D2F2&\1a&H00&\bord0\shad0\fscx{wa * 100:.0f}{grow}\p1}}m 0 0 l 1 0 1 4 0 4{{\p0}}"))
+        for lay, r, look in ((8, 22, r"\1a&HA0&\bord0\blur8"), (9, 9, r"\1a&H00&\3c&HFFFFFF&\bord2.5")):
+            at = rf"\move({X(ya) - r:.1f},{TL_Y - r},{X(yb) - r:.1f},{TL_Y - r},0,{d})" if yb != ya else rf"\pos({X(ya) - r:.1f},{TL_Y - r})"
+            ev_.append(ev(lay, t0, t1, "Band", rf"{{{fad}\an7{at}\1c&H62D2F2&{look}\shad0\p1}}{circle(r)}{{\p0}}"))
+    # current year at the left end (the latest anchor), per scene
+    for i in range(len(S)):
+        if S[i]["end"] <= a or S[i]["start"] >= b: continue
+        t0 = max(S[i]["start"], a); yr = [y for t, y in anc if t <= t0 + 0.01][-1]
+        f = rf"\fad({800 if t0 == a else 0},{800 if S[i]['end'] >= b else 0})"
+        ev_.append(ev(9, t0, min(S[i]["end"], b), "TlYear", rf"{{{f}\an4\pos(44,{TL_Y + 1})}}{yr}{{\fs20}} CE"))
+    return ev_
+
+
 def subs(script, work):
     tl = json.load(open(f"{work}/timeline.json")); S = tl["scenes"]; T = tl["duration"]
     L = [HDR]
@@ -183,10 +239,11 @@ def subs(script, work):
         if chap_name and not sd.get("outro"):  # top-left badge after the card
             a = sc["voice"] + 1.0 if sd.get("chapter") else sc["start"]
             badge = chap_name.upper() + (f"  ·  {chap_year}" if chap_year else "")
-            L.append(ev(1, a, sc["end"], "Badge", (r"{\fad(400,0)}" if sd.get("chapter") else "") + badge))
+            e = sc["voice"] + 0.3 if sd.get("verse") else sc["end"]  # the verse panel takes the top-left space
+            if e > a: L.append(ev(1, a, e, "Badge", (r"{\fad(400,0)}" if sd.get("chapter") else "") + badge))
         if sd.get("verse"):
             a, b = sc["voice"] + 0.3, sc["end"] - 0.25
-            L.append(band(a, b, 40, 300, "78", (600, 500)))
+            L.append(band(a, b, 84, 344, "78", (600, 500)))
             L.append(ev(2, a, b, "Ar", r"{\fad(700,500)}" + sd["verse"]["ar"]))
             L.append(ev(2, a + 0.4, b, "ArEn", r"{\fad(700,500)}" + sd["verse"]["en"]))
         cursor = 0
@@ -195,6 +252,7 @@ def subs(script, work):
             txt, cursor = caption_text(sd["text"], ch, cursor)
             a = ch[0]["s"]; b = (chunks[k + 1][0]["s"] - 0.05) if k + 1 < len(chunks) else min(ch[-1]["e"] + 0.6, sc["end"])
             L.append(ev(4, a, b, "Sub", txt))
+    L += life_timeline(script, S)
     open(f"{work}/subs.ass", "w").write("\n".join(L) + "\n")
     # plain SRT (for YouTube CC upload) + chapter list
     srt, n = [], 0

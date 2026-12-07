@@ -20,10 +20,11 @@
 Repoda `.claude/skills` altında 9 skill var: caveman, caveman-commit, caveman-review, rea-video, lean-build, investigate-first, verify-and-stop, surgical-patch, systematic-debugging. Diğerleri bağlamı şişirdiği için silindi; gerekirse git geçmişinden geri alınabilir.
 
 ## Açık işler (sırayla)
-1. `python3 pipeline/research_outliers.py` dosyasını anahtarla ilk kez çalıştır ve `research/outliers.json` çıktısını özetle.
-   - Bu iş `docs/method-v2` dalında yapılacak.
-   - Hata 403 "API not enabled" olursa kullanıcı Cloud Console'da YouTube Data API v3'ü etkinleştirmeli.
-2. Çalışırsa `docs/method-v2` dalını kullanıcının onayıyla main'e birleştir.
+1. ✅ (2026-12-07) `research_outliers.py` çalıştı: 302 Short tarandı, 25 tanesi ≥5x. `research/outliers.json` commit'lendi.
+   - Öne çıkanlar: savaş anekdotları ("They Shot the USS Wisconsin", "He Put Snow in His Mouth…" 8.1M), "Why X failed/feared" kalıbı, İslam tarihi (Halid bin Velid, Fedek, Tüster) ve harita animasyonu.
+   - Yorumlardan izleyici isteği neredeyse yok (1 adet); `REQUEST_RE` dar olabilir.
+   - Kendi kanal: 4 abone, 2 video (516 ve 340 izlenme).
+2. Çalıştı → `docs/method-v2` dalını kullanıcının onayıyla main'e birleştir.
 3. Kuyruk boş (`queue/` altında yalnızca `done/0001-uhud.json` var). `prompts/weekly.md` adımlarıyla 7 senaryo yaz, validate et, main'e push et.
 4. Kullanıcı video sürümünü seçince günlük üretime bağla. HyperFrames seçilirse `run.py` içinden `hf_compose` çağrılacak.
 5. Daha sonra yapılacaklar:

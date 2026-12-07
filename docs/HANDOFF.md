@@ -16,6 +16,9 @@
 - `www.googleapis.com` izinli.
 - `gh` için `env -u GH_TOKEN gh ...` kullan.
 
+## Skill'ler
+Repoda `.claude/skills` altında 9 skill var: caveman, caveman-commit, caveman-review, rea-video, lean-build, investigate-first, verify-and-stop, surgical-patch, systematic-debugging. Diğerleri bağlamı şişirdiği için silindi; gerekirse git geçmişinden geri alınabilir.
+
 ## Açık işler (sırayla)
 1. `python3 pipeline/research_outliers.py` dosyasını anahtarla ilk kez çalıştır ve `research/outliers.json` çıktısını özetle.
    - Bu iş `docs/method-v2` dalında yapılacak.

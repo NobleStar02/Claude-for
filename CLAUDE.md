@@ -9,5 +9,5 @@ GitHub Actions ile). Tasarım: `docs/PIPELINE.md`.
 - LLM çıktısı her zaman şemaya uyan JSON; sahne kodu üretmez.
 - Yeni modül: `lean-build` + test. Hata: önce `investigate-first`. Bitiş: `verify-and-stop`.
 - Alt ajan / paralel ajan yalnızca gerçekten gerekliyse.
-- İşler `main`'e değil özellik dalına; kullanıcı isterse PR.
+- Kod değişiklikleri özellik dalına. İstisna: zamanlanmış oturumlar (prompts/weekly.md, prompts/daily.md) queue/, research/ ve videos dalına doğrudan push eder, sormaz.
 - Yükleme testleri `privacyStatus: private` ile.

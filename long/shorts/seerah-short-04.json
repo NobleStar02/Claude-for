@@ -1,0 +1,261 @@
+{
+ "id": "seerah-short-04",
+ "template": "seerah_3d",
+ "setfile": "seerah",
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 24
+ },
+ "voice": {
+  "name": "en-GB-RyanNeural",
+  "rate": "-12%"
+ },
+ "say": {
+  "Jibril": "Jibreel",
+  "Khadijah": "Khadeejah",
+  "Halimah": "Haleemah",
+  "Aminah": "Aaminah",
+  "al-Amin": "al-Ameen",
+  "as-Siddiq": "as-Siddeeq",
+  "an-Nur": "an-Noor",
+  "Madinat": "Madeenat",
+  "Thawr": "Thowr",
+  "Hudaybiyyah": "Hudaybiya",
+  "Hamzah": "Hamza",
+  "Sumayyah": "Sumaya",
+  "Harithah": "Haritha",
+  "Jafar": "Jaafar",
+  "adhan": "adhaan",
+  "Miraj": "Mi'raaj",
+  "Aqabah": "Aqaba"
+ },
+ "short": {
+  "kicker": "630 CE · MECCA",
+  "hook": "HE RETURNED.\\NNO REVENGE."
+ },
+ "title": "'Go, You Are Free' | The Conquest of Mecca #Shorts",
+ "description": "'Go, You Are Free' | The Conquest of Mecca — from our full 3D Seerah: The Life of Prophet Muhammad ﷺ.\n\nIn keeping with Islamic tradition, the Prophet ﷺ, his family and his companions are never depicted.\nSources: the Quran; Sahih al-Bukhari and Sahih Muslim; Ibn Ishaq / Ibn Hisham's Sirah; al-Mubarakpuri, The Sealed Nectar.\nNarration: synthetic voice. Background: instrument-free vocal humming.\n\n#Seerah #ProphetMuhammad #IslamicHistory #Islam #Shorts",
+ "tags": [
+  "seerah",
+  "prophet muhammad",
+  "islamic history",
+  "islam",
+  "shorts",
+  "3d animation",
+  "history"
+ ],
+ "scenes": [
+  {
+   "text": "In the year 630, the Prophet returned to Mecca with about ten thousand believers. The city surrendered almost without a fight.",
+   "set": "mecca",
+   "cam": {
+    "shot": "valley_out",
+    "target": [
+     12,
+     2,
+     400
+    ],
+    "dist": 45,
+    "orbit": 0.6,
+    "pitch": 12,
+    "yaw": 190
+   },
+   "actors": [
+    {
+     "n": 120,
+     "form": "rows",
+     "cols": 8,
+     "path": [
+      [
+       15,
+       440
+      ],
+      [
+       10,
+       360
+      ],
+      [
+       6,
+       290
+      ]
+     ],
+     "speed": 6,
+     "pose": "walk",
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ],
+     "gap": 1.6,
+     "rowGap": 1.4
+    },
+    {
+     "n": 24,
+     "mount": "camel",
+     "form": "rows",
+     "cols": 4,
+     "path": [
+      [
+       40,
+       450
+      ],
+      [
+       28,
+       370
+      ],
+      [
+       24,
+       300
+      ]
+     ],
+     "speed": 6,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    },
+    {
+     "n": 24,
+     "mount": "horse",
+     "form": "rows",
+     "cols": 4,
+     "path": [
+      [
+       -12,
+       450
+      ],
+      [
+       -10,
+       370
+      ],
+      [
+       -8,
+       300
+      ]
+     ],
+     "speed": 6,
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He went to the Kaaba and cleared away the idols, reciting: 'Truth has come, and falsehood has vanished.'",
+   "set": "mecca",
+   "cam": {
+    "shot": "kaaba",
+    "dist": 75,
+    "pitch": 20,
+    "orbit": 1.5
+   },
+   "topple": true,
+   "actors": [
+    {
+     "n": 80,
+     "pos": [
+      0,
+      -45
+     ],
+     "spread": [
+      70,
+      12
+     ],
+     "pose": "stand",
+     "face": [
+      0,
+      0
+     ],
+     "robe": [
+      "#efe9dc",
+      "#e4dccb",
+      "#d8ccb3",
+      "#cbbd9f"
+     ],
+     "wrap": [
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ],
+   "verse": {
+    "ar": "جَآءَ ٱلْحَقُّ وَزَهَقَ ٱلْبَـٰطِلُ",
+    "en": "“Truth has come, and falsehood has vanished.” — al-Isra 17:81"
+   }
+  },
+  {
+   "text": "Then he turned to the people who had mocked him, tortured his followers, and fought him for years. According to the well-known account, he asked them what they expected — and then said: 'Go. You are free.'",
+   "set": "mecca_free",
+   "cam": {
+    "shot": "plaza",
+    "orbit": 1
+   },
+   "actors": [
+    {
+     "n": 90,
+     "pos": [
+      0,
+      44
+     ],
+     "spread": [
+      60,
+      16
+     ],
+     "pose": [
+      "stand",
+      "mourn",
+      "stand"
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a",
+      "#e9e2d2",
+      "#d9c9a8",
+      "#c2a57e",
+      "#9c7b58",
+      "#7d5f45",
+      "#b8a58a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4",
+      "#f4f0e6",
+      "#e8dcc4",
+      "#d9c7a5"
+     ]
+    }
+   ]
+  }
+ ]
+}

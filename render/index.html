@@ -14,7 +14,7 @@ window.init = async (data, timeline, w, h) => {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, w / h, 0.5, 2000);
   const tpl = await import(`/render/templates/${data.template}.js`);
-  const r = tpl.build(THREE, scene, camera, data, timeline, renderer);
+  const r = await tpl.build(THREE, scene, camera, data, timeline, renderer);
   const update = r.update || r, draw = r.render || (() => renderer.render(scene, camera));
   window.renderFrame = (t) => { update(t); draw(); };
   window.grab = (t) => { window.renderFrame(t); return renderer.domElement.toDataURL('image/jpeg', 0.92); };

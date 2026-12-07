@@ -5,3 +5,4 @@ experiments/*/assets/*.mp4
 experiments/*/assets/*.wav
 experiments/*/node_modules/
 experiments/*/.hyperframes/
+assets/audio/*.wav

@@ -1,0 +1,301 @@
+{
+ "id": "seerah-short-01",
+ "template": "seerah_3d",
+ "setfile": "seerah",
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 24
+ },
+ "voice": {
+  "name": "en-GB-RyanNeural",
+  "rate": "-12%"
+ },
+ "say": {
+  "Jibril": "Jibreel",
+  "Khadijah": "Khadeejah",
+  "Halimah": "Haleemah",
+  "Aminah": "Aaminah",
+  "al-Amin": "al-Ameen",
+  "as-Siddiq": "as-Siddeeq",
+  "an-Nur": "an-Noor",
+  "Madinat": "Madeenat",
+  "Thawr": "Thowr",
+  "Hudaybiyyah": "Hudaybiya",
+  "Hamzah": "Hamza",
+  "Sumayyah": "Sumaya",
+  "Harithah": "Haritha",
+  "Jafar": "Jaafar",
+  "adhan": "adhaan",
+  "Miraj": "Mi'raaj",
+  "Aqabah": "Aqaba"
+ },
+ "short": {
+  "kicker": "570 CE · MECCA",
+  "hook": "THE ARMY\\NOF THE ELEPHANT"
+ },
+ "title": "The Army That Came to Destroy the Kaaba | Year of the Elephant #Shorts",
+ "description": "The Army That Came to Destroy the Kaaba | Year of the Elephant — from our full 3D Seerah: The Life of Prophet Muhammad ﷺ.\n\nIn keeping with Islamic tradition, the Prophet ﷺ, his family and his companions are never depicted.\nSources: the Quran; Sahih al-Bukhari and Sahih Muslim; Ibn Ishaq / Ibn Hisham's Sirah; al-Mubarakpuri, The Sealed Nectar.\nNarration: synthetic voice. Background: instrument-free vocal humming.\n\n#Seerah #ProphetMuhammad #IslamicHistory #Islam #Shorts",
+ "tags": [
+  "seerah",
+  "prophet muhammad",
+  "islamic history",
+  "islam",
+  "shorts",
+  "3d animation",
+  "history"
+ ],
+ "scenes": [
+  {
+   "text": "Around the year 570, Abraha, the ruler of Yemen, marched north with a great army — and at least one war elephant. His goal was to destroy the Kaaba.",
+   "set": "map",
+   "cam": {
+    "shot": "yemen"
+   },
+   "labels": [
+    {
+     "text": "Mecca",
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    },
+    {
+     "text": "Sana'a",
+     "ll": [
+      44.2,
+      15.35
+     ],
+     "y": 8,
+     "size": 1.25,
+     "delay": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "trail",
+     "ll_path": [
+      [
+       44.2,
+       15.35
+      ],
+      [
+       43.4,
+       17.6
+      ],
+      [
+       42.0,
+       19.6
+      ],
+      [
+       40.6,
+       20.9
+      ],
+      [
+       39.83,
+       21.42
+      ]
+     ],
+     "color": "#a8322a",
+     "y": 6,
+     "width": 4,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "text": "According to the traditional accounts, when the army was ordered forward, the great elephant knelt down, and would not march toward the Kaaba.",
+   "set": "mecca_base",
+   "cam": {
+    "shot": "outskirts",
+    "orbit": 0.6,
+    "dist": 42,
+    "pitch": 14
+   },
+   "props": [
+    {
+     "type": "elephant",
+     "pos": [
+      15,
+      505
+     ],
+     "path": [
+      [
+       15,
+       505
+      ],
+      [
+       12,
+       445
+      ]
+     ],
+     "kneel": 0.62
+    }
+   ],
+   "actors": [
+    {
+     "n": 90,
+     "form": "rows",
+     "cols": 15,
+     "path": [
+      [
+       30,
+       560
+      ],
+      [
+       24,
+       485
+      ]
+     ],
+     "dur": 8,
+     "pose": "walk",
+     "hold": "spear",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "gap": 1.6
+    },
+    {
+     "n": 12,
+     "mount": "horse",
+     "form": "rows",
+     "cols": 6,
+     "path": [
+      [
+       -22,
+       555
+      ],
+      [
+       -20,
+       480
+      ]
+     ],
+     "dur": 8,
+     "hold": "spear",
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then flocks of birds came, carrying stones of baked clay, and the army was destroyed. The Quran remembers this in Surah al-Fil, the Chapter of the Elephant.",
+   "set": "mecca_base",
+   "cam": {
+    "shot": "outskirts",
+    "dist": 70,
+    "pitch": 16,
+    "orbit": 0.8
+   },
+   "props": [
+    {
+     "type": "elephant",
+     "pos": [
+      12,
+      445
+     ],
+     "kneel": 0
+    }
+   ],
+   "actors": [
+    {
+     "n": 90,
+     "form": "scatter",
+     "pos": [
+      18,
+      485
+     ],
+     "spread": [
+      60,
+      34
+     ],
+     "pose": [
+      "walk",
+      "stand"
+     ],
+     "robe": [
+      "#7a3b2e",
+      "#5a2f26",
+      "#6b4a3a",
+      "#4a3a32",
+      "#8a5a3a"
+     ],
+     "wrap": [
+      "#3a2f2a",
+      "#5a4636",
+      "#e8dcc4"
+     ],
+     "hold": "spear"
+    }
+   ],
+   "fx": [
+    {
+     "type": "birds",
+     "from": [
+      190,
+      60,
+      470
+     ],
+     "to": [
+      -160,
+      34,
+      470
+     ],
+     "n": 140,
+     "drop": true,
+     "spread": 80,
+     "size": 3.2
+    }
+   ],
+   "verse": {
+    "ar": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ",
+    "en": "“And He sent against them birds in flocks, striking them with stones of baked clay.” — al-Fil 105:3–4"
+   }
+  },
+  {
+   "text": "That same year, a baby was born in Mecca. His name was Muhammad.",
+   "set": "mecca",
+   "cam": {
+    "shot": "wide",
+    "orbit": 1.2,
+    "zoom": -0.15
+   },
+   "time": "night",
+   "fx": [
+    {
+     "type": "glow",
+     "at": [
+      66,
+      96
+     ],
+     "y": 5,
+     "size": 26,
+     "color": "#ffd38a",
+     "from": 0.25,
+     "alpha": 0.9
+    }
+   ]
+  }
+ ]
+}
